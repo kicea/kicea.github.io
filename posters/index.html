@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="KICEA Monthly Event Poster Generator - Generate and share beautiful event posters for any Hijri month">
+    <title>KICEA Event Posters</title>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-2T4MLYVPZX"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', 'G-2T4MLYVPZX');
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="poster.css">
+</head>
+<body>
+    <!-- Navigation header (shared with main site) -->
+    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+        <div class="max-w-6xl mx-auto px-4 py-4">
+            <div class="flex items-center justify-between">
+                <h1 class="text-lg md:text-xl font-bold">Korea Islamic Cultural Exchange Association</h1>
+                <div class="hidden md:flex space-x-6">
+                    <a href="../" class="hover:text-gray-200 transition">Home</a>
+                    <a href="../calendar.html" class="hover:text-gray-200 transition">Islamic Calendar</a>
+                    <a href="index.html" class="hover:text-gray-200 transition underline">Event Posters</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <main class="manager-container">
+        <header class="manager-header">
+            <h1 class="manager-title">KICEA Monthly Event Posters</h1>
+            <p class="manager-subtitle">Generate and share beautiful event posters for any Hijri month</p>
+        </header>
+
+        <!-- Controls -->
+        <div class="manager-controls">
+            <div class="manager-control-group">
+                <label class="manager-control-label" for="yearSelect">Hijri Year</label>
+                <select id="yearSelect" class="manager-select" aria-label="Select Hijri year"></select>
+            </div>
+            <div class="manager-control-group">
+                <label class="manager-control-label" for="monthSelect">Month</label>
+                <select id="monthSelect" class="manager-select" aria-label="Select Hijri month"></select>
+            </div>
+            <button type="button" id="generateBtn" class="manager-btn primary" aria-label="Generate poster">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <path d="M9 17v-5"></path>
+                    <path d="M14 17v-3"></path>
+                    <path d="M19 17v-1"></path>
+                </svg>
+                Generate Poster
+            </button>
+        </div>
+
+        <!-- Preview Area -->
+        <div class="manager-preview" id="previewArea">
+            <div class="poster" id="posterPreview" role="img" aria-label="KICEA Event Poster Preview">
+                <div class="poster-content">
+                    <header class="poster-header">
+                        <div class="poster-logo" aria-label="KICEA Logo">
+                            <span class="poster-logo-placeholder">KICEA<br>LOGO</span>
+                        </div>
+                        <h1 class="poster-title">KICEA EVENTS</h1>
+                        <p class="poster-subtitle">PROGRAMME</p>
+                        <div class="poster-hijri-date">
+                            <span class="poster-hijri-month">Select a month</span>
+                            <span class="poster-hijri-year">—</span>
+                        </div>
+                        <p class="poster-gregorian-range">Gregorian date range will appear here</p>
+                    </header>
+                    <main class="poster-events">
+                        <header class="poster-events-header">
+                            <h2 class="poster-events-title">Upcoming Events</h2>
+                        </header>
+                        <div class="poster-event-list">
+                            <div class="poster-empty">
+                                <div class="poster-empty-icon">📅</div>
+                                <p class="poster-empty-text">Select a Hijri year and month, then click Generate Poster</p>
+                            </div>
+                        </div>
+                    </main>
+                    <footer class="poster-footer">
+                        <div class="poster-footer-divider"></div>
+                        <p class="poster-footer-text">Korea Islamic Cultural Exchange Association</p>
+                        <a href="https://kicea.github.io" class="poster-footer-link" target="_blank" rel="noopener">kicea.github.io</a>
+                    </footer>
+                </div>
+            </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="manager-controls" style="justify-content: center; margin-top: var(--space-lg);">
+            <button type="button" id="copyLinkBtn" class="manager-btn secondary" aria-label="Copy poster link" style="display: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                </svg>
+                Copy Link
+            </button>
+            <button type="button" id="printBtn" class="manager-btn secondary" aria-label="Print poster" style="display: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="6 9 6 2 18 2 18 9"></polyline>
+                    <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+                    <rect x="6" y="14" width="12" height="8"></rect>
+                </svg>
+                Print
+            </button>
+            <button type="button" id="exportPngBtn" class="manager-btn accent" aria-label="Export as PNG" style="display: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                    <circle cx="8.5" cy="8.5" r="1.5"></circle>
+                    <polyline points="21 15 16 10 5 21"></polyline>
+                </svg>
+                Export PNG
+            </button>
+            <button type="button" id="shareBtn" class="manager-btn secondary" aria-label="Share poster" style="display: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="18" cy="5" r="3"></circle>
+                    <circle cx="6" cy="19" r="3"></circle>
+                    <path d="M8.59 13.51 15.42 6.68"></path>
+                    <path d="M13.51 19.59 21.34 11.76"></path>
+                </svg>
+                Share
+            </button>
+            <button type="button" id="openPosterBtn" class="manager-btn primary" aria-label="Open poster page" style="display: none;">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                    <polyline points="15 3 21 3 21 9"></path>
+                    <line x1="10" y1="14" x2="21" y2="3"></line>
+                </svg>
+                Open Poster
+            </button>
+        </div>
+
+        <!-- Direct URL Display -->
+        <div id="urlDisplay" class="manager-controls" style="display: none; flex-direction: column; align-items: stretch; max-width: 500px; margin: var(--space-lg) auto 0;">
+            <label class="manager-control-label">Direct Poster URL (bookmark or share this link)</label>
+            <div style="display: flex; gap: var(--space-sm);">
+                <input type="text" id="directUrl" class="manager-input" readonly style="flex: 1; font-family: monospace; font-size: 13px;">
+                <button type="button" id="copyDirectUrlBtn" class="manager-btn secondary" style="white-space: nowrap; flex-shrink: 0;">Copy</button>
+            </div>
+        </div>
+    </main>
+
+    <footer style="text-align: center; padding: var(--space-xl); color: var(--text-muted); font-size: 13px;">
+        <p>Korea Islamic Cultural Exchange Association &copy; 2026</p>
+        <p><a href="https://kicea.github.io" style="color: var(--gold);">kicea.github.io</a></p>
+    </footer>
+
+    <script src="events.js"></script>
+    <script src="poster.js"></script>
+    <script>
+        // =================================================================
+        // Poster Manager Page Logic
+        // =================================================================
+        (function() {
+            'use strict';
+
+            const yearSelect = document.getElementById('yearSelect');
+            const monthSelect = document.getElementById('monthSelect');
+            const generateBtn = document.getElementById('generateBtn');
+            const copyLinkBtn = document.getElementById('copyLinkBtn');
+            const printBtn = document.getElementById('printBtn');
+            const exportPngBtn = document.getElementById('exportPngBtn');
+            const shareBtn = document.getElementById('shareBtn');
+            const urlDisplay = document.getElementById('urlDisplay');
+            const directUrl = document.getElementById('directUrl');
+            const copyDirectUrlBtn = document.getElementById('copyDirectUrlBtn');
+            const previewPoster = document.getElementById('posterPreview');
+
+            let currentYear = 1448;
+            let currentMonth = 1;
+            let posterGenerated = false;
+
+            // Populate year select
+            function populateYears() {
+                if (!window.KiceaPosterData) return;
+                const years = window.KiceaPosterData.getAvailableYears();
+                years.forEach(year => {
+                    const opt = document.createElement('option');
+                    opt.value = year;
+                    opt.textContent = year + ' AH';
+                    yearSelect.appendChild(opt);
+                });
+                yearSelect.value = currentYear;
+            }
+
+            // Populate month select
+            function populateMonths() {
+                if (!window.KiceaPosterData) return;
+                const months = window.KiceaPosterData.monthDefs;
+                months.forEach((month, idx) => {
+                    const opt = document.createElement('option');
+                    opt.value = idx + 1;
+                    opt.textContent = month.label + ' (' + month.name + ')';
+                    monthSelect.appendChild(opt);
+                });
+                monthSelect.value = currentMonth;
+            }
+
+            // Generate poster preview
+            function generatePreview() {
+                currentYear = parseInt(yearSelect.value, 10);
+                currentMonth = parseInt(monthSelect.value, 10);
+
+                if (window.KiceaPoster) {
+                    window.KiceaPoster.renderPoster(currentYear, currentMonth, 1, previewPoster);
+                }
+
+                posterGenerated = true;
+                showActionButtons();
+                updateDirectUrl();
+            }
+
+            // Open the static monthly poster page (shareable URL)
+            function openPosterPage() {
+                const base = window.location.origin + window.location.pathname.replace('index.html', '');
+                const url = base + currentYear + '/' + currentMonth + '/';
+                window.open(url, '_blank');
+            }
+
+            function showActionButtons() {
+                [copyLinkBtn, printBtn, exportPngBtn, shareBtn, openPosterBtn].forEach(btn => {
+                    btn.style.display = 'inline-flex';
+                });
+                urlDisplay.style.display = 'flex';
+            }
+
+            function updateDirectUrl() {
+                const base = window.location.origin + window.location.pathname.replace('index.html', '');
+                const url = base + currentYear + '/' + currentMonth + '/';
+                directUrl.value = url;
+            }
+
+            function copyDirectUrl() {
+                navigator.clipboard.writeText(directUrl.value).then(() => {
+                    const original = copyDirectUrlBtn.textContent;
+                    copyDirectUrlBtn.textContent = 'Copied!';
+                    setTimeout(() => { copyDirectUrlBtn.textContent = original; }, 1500);
+                }).catch(() => {
+                    directUrl.select();
+                    document.execCommand('copy');
+                });
+            }
+
+            // Event listeners
+            generateBtn.addEventListener('click', generatePreview);
+            copyDirectUrlBtn.addEventListener('click', copyDirectUrl);
+            copyLinkBtn.addEventListener('click', () => window.KiceaPoster?.copyPosterLink());
+            printBtn.addEventListener('click', () => window.KiceaPoster?.printPoster());
+            exportPngBtn.addEventListener('click', () => window.KiceaPoster?.exportPosterPNG());
+            shareBtn.addEventListener('click', () => window.KiceaPoster?.sharePoster());
+            openPosterBtn.addEventListener('click', openPosterPage);
+
+            // Keyboard shortcuts
+            document.addEventListener('keydown', (e) => {
+                if ((e.ctrlKey || e.metaKey) && e.key === 'p') {
+                    e.preventDefault();
+                    window.KiceaPoster?.printPoster();
+                }
+                if ((e.ctrlKey || e.metaKey) && e.key === 's') {
+                    e.preventDefault();
+                    window.KiceaPoster?.sharePoster();
+                }
+            });
+
+            // Initialize
+            function init() {
+                populateYears();
+                populateMonths();
+
+                // Check if URL already has year/month (for direct links to manager)
+                const path = window.location.pathname;
+                const match = path.match(/\/posters\/(\d{3,4})\/(\d{1,2})\/?$/);
+                if (match) {
+                    currentYear = parseInt(match[1], 10);
+                    currentMonth = parseInt(match[2], 10);
+                    yearSelect.value = currentYear;
+                    monthSelect.value = currentMonth;
+                    generatePreview();
+                }
+            }
+
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', init);
+            } else {
+                init();
+            }
+        })();
+    </script>
+</body>
+</html>

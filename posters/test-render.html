@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Poster Render Test</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700&family=Scheherazade+New:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="poster.css">
+</head>
+<body style="padding: 20px;">
+    <h1>Poster Render Tests</h1>
+    <p>Open browser console to see test results.</p>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(400px, 1fr)); gap: 20px;">
+        <!-- Test 1: Rajab 1448 (many events) -->
+        <div>
+            <h3>Rajab 1448 (Month 7) - Many Events</h3>
+            <div class="poster" id="test1" style="transform: scale(0.7); transform-origin: top left; width: 794px;"></div>
+        </div>
+
+        <!-- Test 2: Muharram 1448 (annual events) -->
+        <div>
+            <h3>Muharram 1448 (Month 1) - Annual Events</h3>
+            <div class="poster" id="test2" style="transform: scale(0.7); transform-origin: top left; width: 794px;"></div>
+        </div>
+
+        <!-- Test 3: Ramadan 1448 (Jumu'ah al-Wida) -->
+        <div>
+            <h3>Ramadan 1448 (Month 9) - Special Events</h3>
+            <div class="poster" id="test3" style="transform: scale(0.7); transform-origin: top left; width: 794px;"></div>
+        </div>
+
+        <!-- Test 4: Future year 1449 Rajab -->
+        <div>
+            <h3>Rajab 1449 (Month 7) - Future Year</h3>
+            <div class="poster" id="test4" style="transform: scale(0.7); transform-origin: top left; width: 794px;"></div>
+        </div>
+
+        <!-- Test 5: Invalid month (should show error) -->
+        <div>
+            <h3>Invalid Month (1448/13)</h3>
+            <div class="poster" id="test5" style="transform: scale(0.7); transform-origin: top left; width: 794px;"></div>
+        </div>
+
+        <!-- Test 6: Empty-ish month (Shawwal 1449 - no special events yet) -->
+        <div>
+            <h3>Shawwal 1449 (Month 10) - Fewer Events</h3>
+            <div class="poster" id="test6" style="transform: scale(0.7); transform-origin: top left; width: 794px;"></div>
+        </div>
+    </div>
+
+    <script src="events.js"></script>
+    <script src="poster.js"></script>
+    <script>
+        // Test rendering
+        function runRenderTests() {
+            console.log('=== Poster Render Tests ===\n');
+
+            // Wait for KiceaPoster to be ready
+            if (!window.KiceaPoster || !window.KiceaPosterData) {
+                console.error('Modules not loaded');
+                return;
+            }
+
+            // Test 1: Rajab 1448
+            console.log('Test 1: Rajab 1448');
+            window.KiceaPoster.renderPoster(1448, 7, 1);
+            const poster1 = document.getElementById('test1');
+            const cards1 = poster1.querySelectorAll('.poster-event-card');
+            console.log(`  Event cards rendered: ${cards1.length}`);
+            console.log(`  Pagination visible: ${poster1.querySelector('.poster-pagination').style.display !== 'none'}`);
+
+            // Test 2: Muharram 1448
+            console.log('\nTest 2: Muharram 1448');
+            window.KiceaPoster.renderPoster(1448, 1, 1);
+            const poster2 = document.getElementById('test2');
+            const cards2 = poster2.querySelectorAll('.poster-event-card');
+            console.log(`  Event cards rendered: ${cards2.length}`);
+
+            // Test 3: Ramadan 1448
+            console.log('\nTest 3: Ramadan 1448');
+            window.KiceaPoster.renderPoster(1448, 9, 1);
+            const poster3 = document.getElementById('test3');
+            const cards3 = poster3.querySelectorAll('.poster-event-card');
+            console.log(`  Event cards rendered: ${cards3.length}`);
+            // Check for Jumu'ah al-Wida
+            const jumua = Array.from(cards3).find(c => c.textContent.includes("Jumu'ah") || c.textContent.includes("Wida"));
+            console.log(`  Has Jumu'ah al-Wida: ${!!jumua}`);
+
+            // Test 4: Future year 1449
+            console.log('\nTest 4: Rajab 1449');
+            window.KiceaPoster.renderPoster(1449, 7, 1);
+            const poster4 = document.getElementById('test4');
+            const cards4 = poster4.querySelectorAll('.poster-event-card');
+            console.log(`  Event cards rendered: ${cards4.length}`);
+            // Check annual events still appear
+            const annual = Array.from(cards4).filter(c => c.classList.contains('kicea-annual'));
+            console.log(`  Annual events: ${annual.length}`);
+
+            // Test 5: Invalid month
+            console.log('\nTest 5: Invalid month (1448/13)');
+            window.KiceaPoster.renderPoster(1448, 13, 1);
+            const poster5 = document.getElementById('test5');
+            const errorMsg = poster5.querySelector('.poster-empty-text');
+            console.log(`  Shows error: ${errorMsg && errorMsg.textContent.includes('Invalid')}`);
+
+            // Test 6: Shawwal 1449 (fewer events)
+            console.log('\nTest 6: Shawwal 1449');
+            window.KiceaPoster.renderPoster(1449, 10, 1);
+            const poster6 = document.getElementById('test6');
+            const cards6 = poster6.querySelectorAll('.poster-event-card');
+            console.log(`  Event cards rendered: ${cards6.length}`);
+
+            // Test pagination
+            console.log('\nTest 7: Pagination (Rajab 1448 has multiple pages)');
+            window.KiceaPoster.renderPoster(1448, 7, 1);
+            const poster7 = document.getElementById('test1');
+            const pageInfo = poster7.querySelector('.poster-page-info');
+            console.log(`  Page info: ${pageInfo?.textContent}`);
+
+            const nextBtn = poster7.querySelector('#nextPageBtn');
+            if (nextBtn && !nextBtn.disabled) {
+                window.KiceaPoster.renderPoster(1448, 7, 2);
+                const pageInfo2 = poster7.querySelector('.poster-page-info');
+                console.log(`  Page 2 info: ${pageInfo2?.textContent}`);
+                const cardsPage2 = poster7.querySelectorAll('.poster-event-card');
+                console.log(`  Page 2 cards: ${cardsPage2.length}`);
+            }
+
+            // Test export functions exist
+            console.log('\nTest 8: Export functions');
+            console.log(`  copyPosterLink: ${typeof window.KiceaPoster.copyPosterLink === 'function'}`);
+            console.log(`  printPoster: ${typeof window.KiceaPoster.printPoster === 'function'}`);
+            console.log(`  exportPosterPNG: ${typeof window.KiceaPoster.exportPosterPNG === 'function'}`);
+            console.log(`  sharePoster: ${typeof window.KiceaPoster.sharePoster === 'function'}`);
+
+            console.log('\n=== Render Tests Complete ===');
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', runRenderTests);
+        } else {
+            runRenderTests();
+        }
+    </script>
+</body>
+</html>

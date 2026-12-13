@@ -62,7 +62,8 @@
     }
 
     function formatEventDay(date) {
-        return date.getUTCDate().toString();
+        const day = date.getUTCDate();
+        return day < 10 ? ' ' + day : day.toString();
     }
 
     function formatEventMonth(date) {

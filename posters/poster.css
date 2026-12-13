@@ -361,6 +361,9 @@ body {
     font-weight: 700;
     color: var(--dark-green);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    min-width: 2ch;
 }
 
 .poster-event-month {

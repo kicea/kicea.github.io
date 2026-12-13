@@ -464,6 +464,12 @@
                 posterEl.style.transform = 'none';
                 posterEl.style.transformOrigin = 'top left';
                 posterEl.style.width = DESKTOP_WIDTH + 'px';
+                posterEl.style.margin = '0';
+                posterEl.style.left = '0';
+                posterEl.style.right = 'auto';
+
+                // Get poster dimensions
+                const posterRect = posterEl.getBoundingClientRect();
 
                 const canvas = await html2canvas(posterEl, {
                     scale: 2,
@@ -471,7 +477,13 @@
                     logging: false,
                     backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cream').trim() || '#fdf8f0',
                     width: DESKTOP_WIDTH,
-                    windowWidth: DESKTOP_WIDTH
+                    height: posterRect.height,
+                    windowWidth: DESKTOP_WIDTH,
+                    windowHeight: posterRect.height,
+                    x: 0,
+                    y: 0,
+                    scrollX: 0,
+                    scrollY: 0
                 });
                 canvases.push(canvas);
             }

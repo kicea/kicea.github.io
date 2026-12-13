@@ -19,17 +19,13 @@
     <link rel="stylesheet" href="poster.css">
 </head>
 <body>
-    <!-- Navigation header (shared with main site) -->
-    <nav class="gradient-bg text-white shadow-lg sticky top-0 z-50" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
-        <div class="max-w-6xl mx-auto px-4 py-4">
-            <div class="flex items-center justify-between">
-                <h1 class="text-lg md:text-xl font-bold">Korea Islamic Cultural Exchange Association</h1>
-                <div class="hidden md:flex space-x-6">
-                    <a href="../" class="hover:text-gray-200 transition">Home</a>
-                    <a href="../calendar.html" class="hover:text-gray-200 transition">Islamic Calendar</a>
-                    <a href="index.html" class="hover:text-gray-200 transition underline">Event Posters</a>
-                </div>
-            </div>
+    <!-- Navigation header (poster system theme) -->
+    <nav style="background: var(--dark-green); color: var(--cream); padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 8px var(--shadow);">
+        <a href="../" style="color: var(--cream); text-decoration: none; font-weight: 600; font-size: 14px;">← Back to Home</a>
+        <span style="font-size: 13px; opacity: 0.9;">KICEA Monthly Event Posters</span>
+        <div style="display: flex; gap: 8px;">
+            <a href="../" style="color: var(--cream); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,0.1); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Home</a>
+            <a href="../calendar.html" style="color: var(--cream); text-decoration: none; font-size: 13px; padding: 6px 12px; border-radius: 6px; background: rgba(255,255,255,0.1); transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.2)'" onmouseout="this.style.background='rgba(255,255,255,0.1)'">Islamic Calendar</a>
         </div>
     </nav>
 

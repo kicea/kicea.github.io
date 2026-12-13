@@ -66,7 +66,11 @@
     }
 
     function formatEventMonth(date) {
-        return date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' }).toUpperCase();
+        return date.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+    }
+
+    function formatEventWeekday(date) {
+        return date.toLocaleString('en-US', { weekday: 'short', timeZone: 'UTC' });
     }
 
     // ---- Rendering Functions ----
@@ -195,12 +199,14 @@
             const date = event.date;
             const day = formatEventDay(date);
             const month = formatEventMonth(date);
+            const weekday = formatEventWeekday(date);
 
             return `
                 <article class="poster-event-card ${escapeHtml(typeClass)}" data-index="${startIdx + idx}">
                     <div class="poster-event-date">
                         <span class="poster-event-day">${escapeHtml(day)}</span>
                         <span class="poster-event-month">${escapeHtml(month)}</span>
+                        <span class="poster-event-weekday">(${escapeHtml(weekday)})</span>
                     </div>
                     <span class="poster-event-label">${escapeHtml(event.label)}</span>
                 </article>

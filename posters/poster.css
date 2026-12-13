@@ -343,6 +343,14 @@ body {
     white-space: nowrap;
 }
 
+.poster-event-weekday {
+    font-family: var(--font-body);
+    font-size: clamp(11px, 1.6vw, 13px);
+    font-weight: 500;
+    color: var(--text-muted);
+    white-space: nowrap;
+}
+
 /* Hide type badges */
 .poster-event-type-badge {
     display: none;
@@ -401,6 +409,7 @@ body {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
+    text-align: left;
 }
 
 /* Event source indicator - inline */

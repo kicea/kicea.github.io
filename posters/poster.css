@@ -53,25 +53,55 @@
     --logo-height: 140px;
 }
 
-/* Dark mode adjustments (optional, for user preference) */
-@media (prefers-color-scheme: dark) {
-    :root {
-        --cream: #1a1f1c;
-        --cream-dark: #232b26;
-        --dark-green: #e8f5ed;
-        --dark-green-light: #c8e8d8;
-        --gold: #e8d49a;
-        --gold-light: #f0e4b8;
-        --gold-dark: #c9a84c;
-        --text-primary: #e8f5ed;
-        --text-secondary: #c8e8d8;
-        --text-muted: #8ab8a0;
-        --border-color: #3d5a4a;
-        --card-bg: #232b26;
-        --card-border: #3d5a4a;
-        --shadow: rgba(0, 0, 0, 0.3);
-        --shadow-strong: rgba(0, 0, 0, 0.4);
-    }
+/* Dark mode - activated via .dark-mode class on body */
+body.dark-mode {
+    --cream: #1a1f1c;
+    --cream-dark: #232b26;
+    --dark-green: #e8f5ed;
+    --dark-green-light: #c8e8d8;
+    --gold: #e8d49a;
+    --gold-light: #f0e4b8;
+    --gold-dark: #c9a84c;
+    --text-primary: #e8f5ed;
+    --text-secondary: #c8e8d8;
+    --text-muted: #8ab8a0;
+    --border-color: #3d5a4a;
+    --card-bg: #232b26;
+    --card-border: #3d5a4a;
+    --shadow: rgba(0, 0, 0, 0.3);
+    --shadow-strong: rgba(0, 0, 0, 0.4);
+}
+
+/* Dark mode toggle button */
+.dark-mode-toggle {
+    position: fixed;
+    top: var(--space-md);
+    right: var(--space-md);
+    z-index: 1000;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-primary);
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: all 0.2s;
+}
+
+.dark-mode-toggle:hover {
+    border-color: var(--gold);
+    background: var(--cream-dark);
+}
+
+.dark-mode-toggle svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
 }
 
 /* Base reset */

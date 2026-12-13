@@ -149,8 +149,7 @@
 
                 <footer class="poster-footer">
                     <div class="poster-footer-divider"></div>
-                    <p class="poster-footer-text">Korea Islamic Cultural Exchange Association</p>
-                    <a href="https://kicea.github.io" class="poster-footer-link" target="_blank" rel="noopener">kicea.github.io</a>
+                    <p class="poster-footer-text">Join our announcement groups to receive detailed program schedule</p>
                 </footer>
 
                 <nav class="poster-pagination" id="pagination" aria-label="Poster pages">

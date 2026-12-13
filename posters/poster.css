@@ -3,8 +3,8 @@
    Cream/off-white background, dark green typography, gold accents
    ================================================================= */
 
-/* KICEA Logo variables (inlined from dua_kumayl/logo.css to avoid @import issues) */
-@import url('../dua_kumayl/logo.css');
+/* KICEA Logo variables (copied from dua_kumayl/logo.css to avoid @import issues and device dark mode interference) */
+@import url('logo.css');
 
 :root {
     /* Color palette */
@@ -856,9 +856,6 @@ body {
     display: none !important;
 }
 
-/* Dark mode: use the dark-theme logo */
-@media (prefers-color-scheme: dark) {
-    .poster-logo {
-        background: var(--logo-dark-theme) center/contain no-repeat !important;
-    }
-}
+/* Poster always uses light-theme logo (cream background = light theme) */
+/* The logo variables in logo.css provide both --logo-light-theme and --logo-dark-theme */
+/* We explicitly use the light theme version since the poster has a cream (light) background */

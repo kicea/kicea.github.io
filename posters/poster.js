@@ -125,6 +125,18 @@
         toggle.querySelector('.toggle-text').textContent = isDark ? 'Light Mode' : 'Dark Mode';
     }
 
+    // Force desktop viewport for consistent rendering on mobile
+    function forceDesktopViewport() {
+        // Set viewport to fixed desktop width
+        let viewport = document.querySelector('meta[name="viewport"]');
+        if (!viewport) {
+            viewport = document.createElement('meta');
+            viewport.name = 'viewport';
+            document.head.appendChild(viewport);
+        }
+        viewport.content = 'width=794, user-scalable=yes';
+    }
+
     // ---- Rendering Functions ----
     function renderPoster(year, month, page = 1, targetEl = null) {
         currentYear = year;
@@ -326,6 +338,9 @@
         // Initialize dark mode toggle
         initDarkMode();
 
+        // Force desktop viewport for consistent rendering on mobile
+        forceDesktopViewport();
+
         posterEl = document.querySelector('.poster');
         if (!posterEl) {
             console.error('Poster element not found');
@@ -426,6 +441,12 @@
             const totalPages = Math.max(1, Math.ceil(allEvents.length / EVENTS_PER_PAGE));
             const canvases = [];
 
+            // Force desktop rendering size for PNG export
+            const DESKTOP_WIDTH = 794; // A4 width at 96dpi
+            const originalTransform = posterEl.style.transform;
+            const originalTransformOrigin = posterEl.style.transformOrigin;
+            const originalWidth = posterEl.style.width;
+
             // Hide decorative borders during capture
             const styleEl = document.createElement('style');
             styleEl.id = 'png-export-hide-borders';
@@ -439,17 +460,29 @@
                 renderPoster(currentYear, currentMonth, p);
                 await waitForRender();
 
+                // Force desktop size for capture
+                posterEl.style.transform = 'none';
+                posterEl.style.transformOrigin = 'top left';
+                posterEl.style.width = DESKTOP_WIDTH + 'px';
+
                 const canvas = await html2canvas(posterEl, {
                     scale: 2,
                     useCORS: true,
                     logging: false,
-                    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cream').trim() || '#fdf8f0'
+                    backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cream').trim() || '#fdf8f0',
+                    width: DESKTOP_WIDTH,
+                    windowWidth: DESKTOP_WIDTH
                 });
                 canvases.push(canvas);
             }
 
             // Clean up
             styleEl.remove();
+
+            // Restore original styles
+            posterEl.style.transform = originalTransform;
+            posterEl.style.transformOrigin = originalTransformOrigin;
+            posterEl.style.width = originalWidth;
 
             // Restore original page
             renderPoster(currentYear, currentMonth, originalPage);

@@ -3,10 +3,13 @@
    Cream/off-white background, dark green typography, gold accents
    ================================================================= */
 
-/* Import official KICEA logo (must be first, before any other rules) */
-@import url('../dua_kumayl/logo.css');
-
+/* KICEA Logo variables (inlined from dua_kumayl/logo.css to avoid @import issues) */
 :root {
+    /* Logo - light theme (dark teal for light backgrounds) */
+    --logo-light-theme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='95' fill='%231b4d3e'/%3E%3Ctext x='100' y='115' text-anchor='middle' font-family='Arial, sans-serif' font-size='60' font-weight='bold' fill='white'%3EKICEA%3C/text%3E%3C/svg%3E");
+    /* Logo - dark theme (light pink for dark backgrounds) */
+    --logo-dark-theme: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'%3E%3Ccircle cx='100' cy='100' r='95' fill='%23f8c8d8'/%3E%3Ctext x='100' y='115' text-anchor='middle' font-family='Arial, sans-serif' font-size='60' font-weight='bold' fill='%231b4d3e'%3EKICEA%3C/text%3E%3C/svg%3E");
+
     /* Color palette */
     --cream: #fdf8f0;
     --cream-dark: #f5ebe0;
@@ -213,7 +216,7 @@ body {
 .poster-hijri-date {
     margin-top: var(--space-xs);
     display: flex;
-    align-items: baseline;
+    align-items: center;
     justify-content: center;
     gap: var(--space-sm);
     flex-wrap: wrap;
@@ -301,18 +304,6 @@ body {
     top: 0;
     bottom: 0;
     width: 3px;
-    background: var(--card-accent, var(--gold));
-    opacity: 0.8;
-}
-
-.poster-event-card:hover {
-    background: var(--cream-dark);
-    border-color: var(--gold);
-    transform: none;
-    box-shadow: none;
-}
-    bottom: 0;
-    width: 4px;
     background: var(--card-accent, var(--gold));
     opacity: 0.8;
 }

@@ -262,18 +262,41 @@
             return;
         }
 
-        const parsed = parsePosterURL();
-        if (parsed) {
-            currentYear = parsed.year;
-            currentMonth = parsed.month;
-        } else {
-            // Default to current Hijri month if possible, or 1448/1
-            const availableYears = window.KiceaPosterData?.getAvailableYears() || [1448];
-            currentYear = availableYears[0];
-            currentMonth = 1;
+        // Check if already rendered (avoid double-init on manager page)
+        if (posterEl.querySelector('.poster-content')) {
+            return;
         }
 
-        renderPoster(currentYear, currentMonth, 1, posterEl);
+        // Priority 1: POSTER_CONFIG set by monthly page template
+        if (window.POSTER_CONFIG?.year && window.POSTER_CONFIG?.month) {
+            currentYear = window.POSTER_CONFIG.year;
+            currentMonth = window.POSTER_CONFIG.month;
+        } else {
+            // Priority 2: Parse from URL (/posters/1448/7/)
+            const parsed = parsePosterURL();
+            if (parsed) {
+                currentYear = parsed.year;
+                currentMonth = parsed.month;
+            } else {
+                // Priority 3: Default to first available year
+                const availableYears = window.KiceaPosterData?.getAvailableYears() || [1448];
+                currentYear = availableYears[0];
+                currentMonth = 1;
+            }
+        }
+
+        try {
+            renderPoster(currentYear, currentMonth, 1, posterEl);
+        } catch (err) {
+            console.error('Poster render failed:', err);
+            posterEl.innerHTML = `
+                <div class="poster-content" style="text-align: center; padding: var(--space-2xl); color: var(--gold);">
+                    <p>Error loading poster: ${err.message}</p>
+                    <p style="font-size: 12px; margin-top: 8px;">Check console for details.</p>
+                </div>
+            `;
+            return;
+        }
 
         // Update document title
         const monthName = window.KiceaPosterData?.getMonthLabel(currentMonth) || `Month ${currentMonth}`;
@@ -333,6 +356,15 @@
             const totalPages = Math.max(1, Math.ceil(allEvents.length / EVENTS_PER_PAGE));
             const canvases = [];
 
+            // Hide decorative borders during capture
+            const styleEl = document.createElement('style');
+            styleEl.id = 'png-export-hide-borders';
+            styleEl.textContent = `
+                .poster::before, .poster::after { display: none !important; }
+                .poster { box-shadow: none !important; }
+            `;
+            document.head.appendChild(styleEl);
+
             for (let p = 1; p <= totalPages; p++) {
                 renderPoster(currentYear, currentMonth, p);
                 await waitForRender();
@@ -345,6 +377,9 @@
                 });
                 canvases.push(canvas);
             }
+
+            // Clean up
+            styleEl.remove();
 
             // Restore original page
             renderPoster(currentYear, currentMonth, originalPage);
@@ -359,6 +394,9 @@
 
             showToast('PNG downloaded!');
         } catch (err) {
+            // Clean up on error
+            const styleEl = document.getElementById('png-export-hide-borders');
+            if (styleEl) styleEl.remove();
             console.error('PNG export error:', err);
             showToast('Export failed. Use Print → Save as PDF.');
         }

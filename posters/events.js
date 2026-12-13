@@ -333,18 +333,20 @@
         // Sort chronologically
         events.sort((a, b) => a.date - b.date);
 
-        // Gregorian range string
+        // Gregorian range string with weekday
         const startDay = start.getUTCDate();
         const endDay = end.getUTCDate();
         const startMonth = start.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
         const endMonth = end.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+        const startWeekday = start.toLocaleString('en-US', { weekday: 'short', timeZone: 'UTC' }).toUpperCase();
+        const endWeekday = end.toLocaleString('en-US', { weekday: 'short', timeZone: 'UTC' }).toUpperCase();
         const startYear = start.getUTCFullYear();
         const endYear = end.getUTCFullYear();
         let range;
         if (startYear === endYear) {
-            range = startDay + ' ' + startMonth + ' - ' + endDay + ' ' + endMonth + ' ' + endYear;
+            range = startDay + ' ' + startMonth + ' (' + startWeekday + ') - ' + endDay + ' ' + endMonth + ' (' + endWeekday + ') ' + endYear;
         } else {
-            range = startDay + ' ' + startMonth + ' ' + startYear + ' - ' + endDay + ' ' + endMonth + ' ' + endYear;
+            range = startDay + ' ' + startMonth + ' (' + startWeekday + ') ' + startYear + ' - ' + endDay + ' ' + endMonth + ' (' + endWeekday + ') ' + endYear;
         }
 
         return { events, month, range, start, end, length };

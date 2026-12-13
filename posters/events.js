@@ -210,6 +210,80 @@
         return addDays(date, diff);
     }
 
+    function getWeekdayShort(date) {
+        return date.toLocaleString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    }
+
+    function groupConsecutiveEvents(events) {
+        if (events.length <= 1) return events;
+
+        const result = [];
+        let currentGroup = [events[0]];
+
+        for (let i = 1; i < events.length; i++) {
+            const prev = events[i - 1];
+            const curr = events[i];
+            const prevDate = prev.date;
+            const currDate = curr.date;
+
+            // Check if consecutive days and same label
+            const isConsecutive = (currDate - prevDate) / 86400000 === 1;
+            const sameLabel = curr.label === prev.label;
+
+            if (isConsecutive && sameLabel) {
+                currentGroup.push(curr);
+            } else {
+                // Flush current group
+                if (currentGroup.length > 1) {
+                    // Group into single event with date range
+                    const first = currentGroup[0];
+                    const last = currentGroup[currentGroup.length - 1];
+                    const startDay = getWeekdayShort(first.date);
+                    const endDay = getWeekdayShort(last.date);
+                    const rangeLabel = `${fmtDate(first.date)} (${startDay}) - ${fmtDate(last.date)} (${endDay}) ${first.label}`;
+                    result.push({
+                        date: first.date,
+                        day: first.day,
+                        endDate: last.date,
+                        endDay: last.day,
+                        label: rangeLabel,
+                        type: first.type,
+                        source: first.source,
+                        isGrouped: true,
+                        groupCount: currentGroup.length
+                    });
+                } else {
+                    result.push(currentGroup[0]);
+                }
+                currentGroup = [curr];
+            }
+        }
+
+        // Flush last group
+        if (currentGroup.length > 1) {
+            const first = currentGroup[0];
+            const last = currentGroup[currentGroup.length - 1];
+            const startDay = getWeekdayShort(first.date);
+            const endDay = getWeekdayShort(last.date);
+            const rangeLabel = `${fmtDate(first.date)} (${startDay}) - ${fmtDate(last.date)} (${endDay}) ${first.label}`;
+            result.push({
+                date: first.date,
+                day: first.day,
+                endDate: last.date,
+                endDay: last.day,
+                label: rangeLabel,
+                type: first.type,
+                source: first.source,
+                isGrouped: true,
+                groupCount: currentGroup.length
+            });
+        } else {
+            result.push(currentGroup[0]);
+        }
+
+        return result;
+    }
+
     function getKiceaAnnualEvent(monthName, day, length) {
         if (kiceaAnnualByMonth[monthName] && kiceaAnnualByMonth[monthName][day]) {
             return kiceaAnnualByMonth[monthName][day];
@@ -285,10 +359,11 @@
             });
         });
 
-        // KICEA annual (Hijri-based) events
+        // KICEA annual (Hijri-based) events - collect for grouping
+        const kiceaAnnualEvents = [];
         Object.entries(kiceaAnnual).forEach(([day, info]) => {
             const date = addDays(start, Number(day) - 1);
-            events.push({
+            kiceaAnnualEvents.push({
                 date: date,
                 day: Number(day),
                 label: info.label,
@@ -329,6 +404,10 @@
                 });
             }
         });
+
+        // Group consecutive KICEA annual events with same label (e.g., Ashra e Muharram)
+        const groupedAnnual = groupConsecutiveEvents(kiceaAnnualEvents);
+        events.push(...groupedAnnual);
 
         // Sort chronologically
         events.sort((a, b) => a.date - b.date);

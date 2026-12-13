@@ -251,6 +251,16 @@
             const month = formatEventMonth(date);
             const weekday = formatEventWeekday(date);
 
+            // For grouped events (like Ashra e Muharram), the label already contains the date range
+            // So we skip the separate date display to avoid duplication
+            if (event.isGrouped) {
+                return `
+                    <article class="poster-event-card ${escapeHtml(typeClass)}" data-index="${startIdx + idx}">
+                        <span class="poster-event-label">${escapeHtml(event.label)}</span>
+                    </article>
+                `;
+            }
+
             return `
                 <article class="poster-event-card ${escapeHtml(typeClass)}" data-index="${startIdx + idx}">
                     <div class="poster-event-date">

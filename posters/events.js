@@ -199,6 +199,10 @@
     function fmtDate(date) {
         return date.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     }
+    function fmtDateMonthFirst(date) {
+        // Returns "Jun 17" format (month first, then day) - en-US locale already does this
+        return date.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+    }
     function fmtDateFull(date) {
         return date.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
     }
@@ -240,7 +244,7 @@
                     const last = currentGroup[currentGroup.length - 1];
                     const startDay = getWeekdayShort(first.date);
                     const endDay = getWeekdayShort(last.date);
-                    const rangeLabel = `${fmtDate(first.date)} (${startDay}) - ${fmtDate(last.date)} (${endDay}) ${first.label}`;
+                    const rangeLabel = `${fmtDateMonthFirst(first.date)} (${startDay}) - ${fmtDateMonthFirst(last.date)} (${endDay}) ${first.label}`;
                     result.push({
                         date: first.date,
                         day: first.day,
@@ -265,7 +269,7 @@
             const last = currentGroup[currentGroup.length - 1];
             const startDay = getWeekdayShort(first.date);
             const endDay = getWeekdayShort(last.date);
-            const rangeLabel = `${fmtDate(first.date)} (${startDay}) - ${fmtDate(last.date)} (${endDay}) ${first.label}`;
+            const rangeLabel = `${fmtDateMonthFirst(first.date)} (${startDay}) - ${fmtDateMonthFirst(last.date)} (${endDay}) ${first.label}`;
             result.push({
                 date: first.date,
                 day: first.day,

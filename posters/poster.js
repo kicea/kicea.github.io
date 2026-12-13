@@ -460,13 +460,16 @@
                 renderPoster(currentYear, currentMonth, p);
                 await waitForRender();
 
-                // Force desktop size for capture
+                // Force desktop size for capture - ensure poster is at (0,0) with no margins
                 posterEl.style.transform = 'none';
                 posterEl.style.transformOrigin = 'top left';
                 posterEl.style.width = DESKTOP_WIDTH + 'px';
                 posterEl.style.margin = '0';
+                posterEl.style.marginLeft = '0';
+                posterEl.style.marginRight = '0';
                 posterEl.style.left = '0';
                 posterEl.style.right = 'auto';
+                posterEl.style.position = 'relative';
 
                 // Get poster dimensions
                 const posterRect = posterEl.getBoundingClientRect();
@@ -483,7 +486,9 @@
                     x: 0,
                     y: 0,
                     scrollX: 0,
-                    scrollY: 0
+                    scrollY: 0,
+                    imageTimeout: 0,
+                    removeContainer: true
                 });
                 canvases.push(canvas);
             }

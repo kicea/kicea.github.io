@@ -460,61 +460,29 @@
                 renderPoster(currentYear, currentMonth, p);
                 await waitForRender();
 
-                // Clone the poster for capture to avoid layout interference
-                const capturePoster = posterEl.cloneNode(true);
-                capturePoster.style.position = 'fixed';
-                capturePoster.style.top = '0';
-                capturePoster.style.left = '0';
-                capturePoster.style.width = DESKTOP_WIDTH + 'px';
-                capturePoster.style.height = 'auto';
-                capturePoster.style.margin = '0';
-                capturePoster.style.padding = '0';
-                capturePoster.style.transform = 'none';
-                capturePoster.style.zIndex = '-9999';
-                capturePoster.style.opacity = '0';
-                capturePoster.style.pointerEvents = 'none';
-                capturePoster.removeAttribute('id');
+                // Force desktop size for capture - remove auto margins to align left
+                posterEl.style.transform = 'none';
+                posterEl.style.transformOrigin = 'top left';
+                posterEl.style.width = DESKTOP_WIDTH + 'px';
+                posterEl.style.margin = '0';
+                posterEl.style.marginLeft = '0';
+                posterEl.style.marginRight = '0';
 
-                // Remove pagination from clone (we're rendering each page separately)
-                const pagination = capturePoster.querySelector('.poster-pagination');
-                if (pagination) pagination.remove();
+                // Get poster dimensions
+                const posterRect = posterEl.getBoundingClientRect();
 
-                // Hide decorative borders in clone
-                const cloneStyle = document.createElement('style');
-                cloneStyle.textContent = `
-                    .poster::before, .poster::after { display: none !important; }
-                    .poster { box-shadow: none !important; border: 2px solid var(--border-color) !important; }
-                `;
-                capturePoster.appendChild(cloneStyle);
-
-                document.body.appendChild(capturePoster);
-
-                // Wait for render
-                await waitForRender();
-
-                // Get exact dimensions
-                const posterRect = capturePoster.getBoundingClientRect();
-
-                const canvas = await html2canvas(capturePoster, {
+                // Capture the element directly (not using x,y which are viewport-relative)
+                const canvas = await html2canvas(posterEl, {
                     scale: 2,
                     useCORS: true,
                     logging: false,
                     backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cream').trim() || '#fdf8f0',
                     width: DESKTOP_WIDTH,
-                    height: Math.ceil(posterRect.height),
+                    height: posterRect.height,
                     windowWidth: DESKTOP_WIDTH,
-                    windowHeight: Math.ceil(posterRect.height),
-                    x: 0,
-                    y: 0,
-                    scrollX: 0,
-                    scrollY: 0,
-                    imageTimeout: 0,
-                    removeContainer: true
+                    windowHeight: posterRect.height
                 });
                 canvases.push(canvas);
-
-                // Clean up clone
-                document.body.removeChild(capturePoster);
             }
 
             // Clean up

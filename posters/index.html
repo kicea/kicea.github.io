@@ -95,7 +95,7 @@
         <p>Join our announcement groups to receive exact announcement schedules</p>
     </footer>
 
-    <script src="events.js"></script>
+    <script src="../../events.js"></script>
     <script src="poster.js"></script>
     <script>
         // =================================================================
@@ -114,8 +114,8 @@
 
             // Populate month select with all months from all years
             function populateMonths() {
-                if (!window.KiceaPosterData) return;
-                const months = window.KiceaPosterData.islamicMonths;
+                if (!KiceaEvents) return;
+                const months = KiceaEvents.islamicMonths;
                 months.forEach((month, idx) => {
                     const opt = document.createElement('option');
                     opt.value = idx;
@@ -127,7 +127,7 @@
             // Generate poster preview
             function generatePreview(index) {
                 currentIndex = index;
-                const month = window.KiceaPosterData.islamicMonths[index];
+                const month = KiceaEvents.islamicMonths[index];
                 if (!month) return;
 
                 monthSelect.value = index;
@@ -138,7 +138,7 @@
             }
 
             function updateNavButtons() {
-                const totalMonths = window.KiceaPosterData?.islamicMonths?.length || 0;
+                const totalMonths = KiceaEvents?.islamicMonths?.length || 0;
                 prevMonthBtn.disabled = currentIndex === 0;
                 nextMonthBtn.disabled = currentIndex >= totalMonths - 1;
             }
@@ -148,8 +148,8 @@
                 populateMonths();
 
                 // Determine current month
-                if (window.KiceaPosterData && typeof window.KiceaPosterData.findCurrentMonthIndex === 'function') {
-                    currentIndex = window.KiceaPosterData.findCurrentMonthIndex();
+                if (KiceaEvents && typeof KiceaEvents.findCurrentMonthIndex === 'function') {
+                    currentIndex = KiceaEvents.findCurrentMonthIndex();
                 } else {
                     currentIndex = 0;
                 }
@@ -166,7 +166,7 @@
                 });
 
                 nextMonthBtn.addEventListener('click', () => {
-                    const totalMonths = window.KiceaPosterData?.islamicMonths?.length || 0;
+                    const totalMonths = KiceaEvents?.islamicMonths?.length || 0;
                     if (currentIndex < totalMonths - 1) {
                         generatePreview(currentIndex + 1);
                         updateNavButtons();
@@ -187,7 +187,7 @@
                         updateNavButtons();
                     }
                     if (e.key === 'ArrowRight') {
-                        const totalMonths = window.KiceaPosterData?.islamicMonths?.length || 0;
+                        const totalMonths = KiceaEvents?.islamicMonths?.length || 0;
                         if (currentIndex < totalMonths - 1) {
                             generatePreview(currentIndex + 1);
                             updateNavButtons();

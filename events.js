@@ -1,11 +1,15 @@
 // =================================================================
-// KICEA Poster System — Shared Event Data & Logic
-// Extracted from calendar.html to avoid duplication.
-// This module provides all event data and calculation functions
-// needed by the poster generator.
+// KICEA Events — Single Source of Truth
+// UMD module: works as <script src="/events.js"> (browser) AND require('./events.js') (Node)
 // =================================================================
 
-(function() {
+(function(root, factory) {
+    if (typeof module !== 'undefined' && module.exports) {
+        module.exports = factory();
+    } else {
+        root.KiceaEvents = factory();
+    }
+})(typeof self !== 'undefined' ? self : this, function() {
     'use strict';
 
     // ---- Month name/label definitions (cycle every Hijri year) ----
@@ -139,7 +143,7 @@
             { date: "2026-12-20", label: "Milad: Birth of Imam Muhammad Taqi (as) & Imam Ali (as)", type: "celebration" },
             { date: "2027-01-03", label: "Majlis: Martyrdom of Imam Musa Kazim (as) & Lady Zainab (as)", type: "commemoration" },
             { date: "2027-01-07", label: "Jashn: Eid e Mab'ath", type: "celebration" },
-            { date: "2027-01-10", label: "Milad: Birth of Seyyeda Zainab (sa), Hazrat Abbas (as) & Imam Hussain (as)", type: "celebration" },
+            { date: "2027-01-10", label: "Milad: Seyyeda Zainab (sa), Hazrat Abbas (as) & Imam Hussain (as)", type: "celebration" },
             { date: "2027-01-23", label: "Milad: Birth of Imam Zamana (atfs) & Amaal e Shab e Bara'at", type: "celebration" },
             { date: "2027-02-13", label: "Dua: Holy Month of Ramadan", type: "dua" },
             { date: "2027-02-20", label: "Milad: Birth of Imam Hasan (as) & Dua", type: "celebration" },
@@ -182,6 +186,14 @@
         }
     };
 
+    // ---- KICEA Type Styles (for calendar cell borders/badges) ----
+    const kiceaTypeStyles = {
+        dua: { border: 'border-b-4 border-b-blue-500 dark:border-b-blue-400', badgeBg: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300', dot: 'bg-blue-500' },
+        celebration: { border: 'border-b-4 border-b-red-600 dark:border-b-red-400', badgeBg: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', dot: 'bg-red-600' },
+        commemoration: { border: 'border-b-4 border-b-black dark:border-b-white', badgeBg: 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200', dot: 'bg-black' },
+        program: { border: 'border-b-4 border-b-green-600 dark:border-b-green-400', badgeBg: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', dot: 'bg-green-600' }
+    };
+
     // ---- Helper functions ----
     function pad(n) { return n < 10 ? '0' + n : '' + n; }
     function parseUTC(s) {
@@ -216,6 +228,26 @@
 
     function getWeekdayShort(date) {
         return date.toLocaleString('en-US', { weekday: 'short', timeZone: 'UTC' });
+    }
+
+    function getEnglishRange(index) {
+        const start = parseUTC(islamicMonths[index].start);
+        const end = index < islamicMonths.length - 1
+            ? addDays(parseUTC(islamicMonths[index + 1].start), -1)
+            : addDays(start, 29);
+        const startDay = start.getUTCDate();
+        const endDay = end.getUTCDate();
+        const startMonth = start.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+        const endMonth = end.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
+        const startYear = start.getUTCFullYear();
+        const endYear = end.getUTCFullYear();
+        // Same-year range ("12 Nov - 11 Dec 2026") only states the year once,
+        // at the end; a range that crosses a Gregorian new year states both
+        // years explicitly ("28 Dec 2026 - 26 Jan 2027") to avoid ambiguity.
+        if (startYear === endYear) {
+            return startDay + ' ' + startMonth + ' - ' + endDay + ' ' + endMonth + ' ' + endYear;
+        }
+        return startDay + ' ' + startMonth + ' ' + startYear + ' - ' + endDay + ' ' + endMonth + ' ' + endYear;
     }
 
     function groupConsecutiveEvents(events) {
@@ -301,6 +333,19 @@
     function getKiceaSpecial(date) {
         const ds = dateStr(date);
         return kiceaEvents.special.find(e => e.date === ds) || null;
+    }
+
+    // Priority for the single badge/border shown on a calendar cell: an exact
+    // one-off date wins, then a fixed annual Hijri commemoration, then the
+    // weekly recurring event. All applicable events still appear in the
+    // "List of KICEA Events" section below regardless of this priority.
+    function getKiceaEvent(date, annualEvent) {
+        const special = getKiceaSpecial(date);
+        if (special) return special;
+        if (annualEvent) return annualEvent;
+        const rec = kiceaEvents.recurring.find(r => date.getUTCDay() === r.weekday && date.getTime() >= parseUTC(r.startDate).getTime() && !(r.exceptions && r.exceptions.includes(dateStr(date))));
+        if (rec) return rec;
+        return null;
     }
 
     // ---- Public API ----
@@ -447,18 +492,34 @@
         return monthDefs[monthNum - 1]?.label || '';
     }
 
-    // Expose globally
-    window.KiceaPosterData = {
-        getMonthData,
-        getAllEventsForMonth,
-        getAvailableYears,
-        getMonthName,
-        getMonthLabel,
+    function findCurrentMonthIndex() {
+        const now = new Date();
+        const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        for (let i = 0; i < islamicMonths.length; i++) {
+            const start = parseUTC(islamicMonths[i].start).getTime();
+            const end = i < islamicMonths.length - 1
+                ? addDays(parseUTC(islamicMonths[i + 1].start), -1).getTime()
+                : addDays(parseUTC(islamicMonths[i].start), 29).getTime();
+            if (today >= start && today <= end) return i;
+        }
+        return today < parseUTC(islamicMonths[0].start).getTime() ? 0 : islamicMonths.length - 1;
+    }
+
+    // Export for both browser (window.KiceaEvents) and Node (module.exports)
+    return {
         monthDefs,
         yearStartDates,
-        islamicMonths,
         eventsByMonth,
         kiceaEvents,
-        kiceaAnnualByMonth
+        kiceaAnnualByMonth,
+        kiceaHussainCommemoration,
+        kiceaTypeStyles,
+        islamicMonths,
+        // helpers
+        pad, parseUTC, addDays, dateStr, fmtDate, fmtDateMonthFirst,
+        fmtDateFull, fmtDateWithYear, firstWeekdayOnOrAfter, getWeekdayShort,
+        getEnglishRange, groupConsecutiveEvents, getKiceaAnnualEvent, getKiceaSpecial, getKiceaEvent,
+        getMonthData, getAllEventsForMonth, getAvailableYears,
+        getMonthName, getMonthLabel, findCurrentMonthIndex
     };
-})();
+});

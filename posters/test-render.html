@@ -51,7 +51,7 @@
         </div>
     </div>
 
-    <script src="events.js"></script>
+    <script src="../../events.js"></script>
     <script src="poster.js"></script>
     <script>
         // Test rendering
@@ -59,7 +59,7 @@
             console.log('=== Poster Render Tests ===\n');
 
             // Wait for KiceaPoster to be ready
-            if (!window.KiceaPoster || !window.KiceaPosterData) {
+            if (!window.KiceaPoster || !KiceaEvents) {
                 console.error('Modules not loaded');
                 return;
             }

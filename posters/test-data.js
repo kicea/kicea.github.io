@@ -61,13 +61,13 @@
     function runTests() {
         console.log('=== KICEA Poster Data Tests ===\n');
 
-        // Check if KiceaPosterData is available
-        if (!window.KiceaPosterData) {
-            console.error('KiceaPosterData not found. Load events.js first.');
+        // Check if KiceaEvents is available
+        if (!KiceaEvents) {
+            console.error('KiceaEvents not found. Load events.js first.');
             return;
         }
 
-        const D = window.KiceaPosterData;
+        const D = KiceaEvents;
 
         // ---- Test 1: Available years ----
         console.log('--- Available Years ---');

@@ -1,48 +1,10 @@
 const fs = require('fs');
-const vm = require('vm');
-
-const HTML_FILE = 'calendar.html';
 
 const ISLAMIC_ICS = 'islamic-calendar.ics';
 const KICEA_ICS = 'kicea-events.ics';
 
-const html = fs.readFileSync(HTML_FILE, 'utf8');
-
-const startMarker = 'const monthDefs =';
-const endMarker = 'const kiceaTypeStyles =';
-
-const start = html.indexOf(startMarker);
-const end = html.indexOf(endMarker, start);
-
-if (start < 0 || end < 0) {
-    throw new Error(
-        'Could not find the calendar data in calendar.html'
-    );
-}
-
-/*
- * Extract the calendar data from calendar.html.
- *
- * The calendar itself remains the single source of truth.
- * This script does not maintain a second copy of the events.
- */
-const dataSource =
-    html.slice(start, end) +
-    `
-globalThis.__KICEA_DATA = {
-    yearStartDates,
-    eventsByMonth,
-    kiceaEvents,
-    kiceaAnnualByMonth,
-    kiceaHussainCommemoration
-};
-`;
-
-const sandbox = {};
-
-vm.runInNewContext(dataSource, sandbox, {
-    filename: HTML_FILE
-});
+// Load data from single source of truth
+const KiceaEvents = require('./events.js');
 
 const {
     yearStartDates,
@@ -50,7 +12,7 @@ const {
     kiceaEvents,
     kiceaAnnualByMonth,
     kiceaHussainCommemoration
-} = sandbox.__KICEA_DATA;
+} = KiceaEvents;
 
 
 /* =========================================================

@@ -100,12 +100,12 @@
         }
 
         // Fetch events for this month
-        if (!window.KiceaPosterData) {
-            console.error('KiceaPosterData not loaded');
+        if (!KiceaEvents) {
+            console.error('KiceaEvents not loaded');
             return;
         }
 
-        const result = window.KiceaPosterData.getAllEventsForMonth(year, month);
+        const result = KiceaEvents.getAllEventsForMonth(year, month);
         if (!result || !result.month) {
             renderError('Invalid month/year', el);
             return;
@@ -310,7 +310,7 @@
                 currentMonth = parsed.month;
             } else {
                 // Priority 3: Default to first available year
-                const availableYears = window.KiceaPosterData?.getAvailableYears() || [1448];
+                const availableYears = KiceaEvents?.getAvailableYears() || [1448];
                 currentYear = availableYears[0];
                 currentMonth = 1;
             }
@@ -330,7 +330,7 @@
         }
 
         // Update document title
-        const monthName = window.KiceaPosterData?.getMonthLabel(currentMonth) || `Month ${currentMonth}`;
+        const monthName = KiceaEvents?.getMonthLabel(currentMonth) || `Month ${currentMonth}`;
         document.title = `${monthName} ${currentYear} AH - KICEA Events Poster`;
     }
 

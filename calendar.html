@@ -210,19 +210,20 @@
             </div>
         </div>
 
+        <script src="events.js"></script>
         <script>
         (function() {
             // =================================================================
             // HOW TO EDIT THIS CALENDAR
-            // (No need to touch any rendering code below — just edit the data.
+            // (No need to touch any rendering code below — just edit the data in events.js.
             // Legends, lists, and the full-list modals only ever show types/
             // events that actually exist in the data, and that updates
             // automatically from these edits — nothing to keep in sync by hand.)
             //
             // 1) ADD AN ISLAMIC CALENDAR EVENT (recurs every Hijri year, e.g. a
             //    birth/martyrdom anniversary or Eid)
-            //    Find `eventsByMonth` below and add a line inside the right month's
-            //    object, keyed by the Hijri day number:
+            //    Edit events.js and add a line inside the right month's
+            //    `eventsByMonth` object, keyed by the Hijri day number:
             //
             //        "Rajab": {
             //            14: { label: "Your Event Name", type: "celebration" },
@@ -235,7 +236,7 @@
             //
             // 2) ADD A KICEA EVENT
             //    a) One-off event on a specific date -> add to `kiceaEvents.special`
-            //       (further below), keyed by the exact Gregorian date:
+            //       in events.js, keyed by the exact Gregorian date:
             //
             //           { date: "2026-12-05", label: "Your Event Name", type: "program" }
             //
@@ -243,7 +244,7 @@
             //       "program" (these four control the border color on the calendar
             //       cell and the "KICEA Events" legend).
             //
-            //    b) Weekly recurring event -> add to `kiceaEvents.recurring`:
+            //    b) Weekly recurring event -> add to `kiceaEvents.recurring` in events.js:
             //
             //           { weekday: 4, label: "Your Weekly Event", startDate: "2026-09-14", type: "dua" }
             //
@@ -252,14 +253,14 @@
             //
             //    c) Fixed annual event that follows the Hijri calendar every year
             //       (like Ashura-style commemorations, but for KICEA specifically)
-            //       -> add to `kiceaAnnualByMonth`, keyed by Hijri month name + day,
+            //       -> add to `kiceaAnnualByMonth` in events.js, keyed by Hijri month name + day,
             //       same shape as `eventsByMonth` above.
             //
             // 3) REMOVE/SKIP ONE OCCURRENCE OF A RECURRING EVENT
             //    (e.g. cancel the Thursday Dua e Kumayl on one specific week,
             //    perhaps because a special event replaces it that day)
             //    Add that date to the `exceptions` array on the recurring entry in
-            //    `kiceaEvents.recurring`:
+            //    `kiceaEvents.recurring` in events.js:
             //
             //        {
             //            weekday: 4,
@@ -315,289 +316,31 @@
                 });
             }
 
-            // ---- Month name/label definitions (cycle every Hijri year) ----
-            const monthDefs = [
-                { name: "Muharram", label: "Muharram" },
-                { name: "Safar", label: "Safar" },
-                { name: "Rabi' al-Awwal", label: "Rabiul Awwal" },
-                { name: "Rabi' al-Thani", label: "Rabiussani" },
-                { name: "Jumada al-Awwal", label: "Jamadiul Awwal" },
-                { name: "Jumada al-Thani", label: "Jamadius Sani" },
-                { name: "Rajab", label: "Rajab" },
-                { name: "Sha'ban", label: "Shaban" },
-                { name: "Ramadan", label: "Ramadan" },
-                { name: "Shawwal", label: "Shawwal" },
-                { name: "Dhu al-Qi'dah", label: "Zeeqada" },
-                { name: "Dhu al-Hijjah", label: "Zilhijja" }
-            ];
-
-            // ---- Estimated Gregorian start dates for each Hijri month, by year ----
-            const yearStartDates = {
-                // Add future Hijri years here when they are ready.
-                1448: ["2026-06-17", "2026-07-16", "2026-08-15", "2026-09-14", "2026-10-14", "2026-11-12", "2026-12-12", "2027-01-10", "2027-02-09", "2027-03-10", "2027-04-09", "2027-05-08"],
-                1449: ["2027-06-07", "2027-07-06", "2027-08-05", "2027-09-03", "2027-10-03", "2027-11-01", "2027-12-01", "2027-12-30", "2028-01-29", "2028-02-28", "2028-03-28", "2028-04-27"],
-                1450: ["2028-05-26", "2028-06-25", "2028-07-24", "2028-08-23", "2028-09-21", "2028-10-21", "2028-11-19", "2028-12-18", "2029-01-17", "2029-02-16", "2029-03-17", "2029-04-16"],
-                1451: ["2029-05-16", "2029-06-14", "2029-07-14", "2029-08-13", "2029-09-11", "2029-10-10", "2029-11-09", "2029-12-08", "2030-01-06", "2030-02-05", "2030-03-06", "2030-04-05"]
-            };
-
-            // Flatten into a single chronological list. Each entry keeps its Hijri
-            // year and its 1-12 month number (used for the deep-link hash), plus
-            // the month name/label (used to look up recurring Islamic events).
-            // The calendar currently contains only 1448 AH.
-            const islamicMonths = [];
-            Object.keys(yearStartDates).sort((a, b) => Number(a) - Number(b)).forEach(function(year) {
-                yearStartDates[year].forEach(function(start, i) {
-                    islamicMonths.push(Object.assign({}, monthDefs[i], { start: start, year: Number(year), num: i + 1 }));
-                });
-            });
-
-            // Islamic calendar events fall on the same Hijri day every year, so they
-            // are keyed by month name (not year) and apply automatically to every
-            // occurrence of that month for 1448 AH.
-            const eventsByMonth = {
-                "Muharram": {
-                    1: { label: "Beginning of the Hijri Year", type: "other" },
-                    2: { label: "Arrival of Imam Hussain (as) to Karbala", type: "other" },
-                    10: { label: "Ashura", type: "commemoration" },
-                    25: { label: "Martyrdom of Imam Zayn al-Abidin (as)", type: "commemoration" }
-                },
-                "Safar": {
-                    7: { label: "Birth of Imam Musa Kazim (as)", type: "celebration" },
-                    10: { label: "Martyrdom of Ruqayya bint Imam Hussain (as)", type: "commemoration" },
-                    17: { label: "Martyrdom of Imam Ali Rida (as)", type: "commemoration" },
-                    20: { label: "Arba'een", type: "commemoration" },
-                    28: { label: "Martyrdom of Imam Hasan (as) and Prophet Muhammad (pbuh)", type: "commemoration" }
-                },
-                "Rabi' al-Awwal": {
-                    8: { label: "Martyrdom of Imam Hasan Askari (as)", type: "commemoration" },
-                    9: { label: "Eid al-Zahra (as)", type: "celebration" },
-                    17: { label: "Birth of Prophet Muhammad (pbuh) and Imam Ja'far Sadiq (as)", type: "celebration" }
-                },
-                "Rabi' al-Thani": {
-                    8: { label: "Birth of Imam Hasan Askari (as)", type: "celebration" },
-                    10: { label: "Passing away of Lady Masooma e Qom (sa)", type: "commemoration" },
-                },
-                "Jumada al-Awwal": {
-                    13: { label: "Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    15: { label: "Birth of Imam Zayn al-Abidin (as)", type: "celebration" }
-                },
-                "Jumada al-Thani": {
-                    3: { label: "Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    13: { label: "Passing away of Lady Ummul Baneen (sa)", type: "commemoration" },
-                    20: { label: "Birth of Lady Fatima (sa)", type: "celebration" },
-                    29: { label: "Passing away of Hazrat Umm Kulsum (sa)", type: "commemoration" },
-                },
-                "Rajab": {
-                    1: { label: "Birth of Imam Muhammad Baqir (as)", type: "celebration" },
-                    3: { label: "Martyrdom of Imam Ali Naqi (as)", type: "commemoration" },
-                    5: { label: "Birth of Imam Ali Naqi (as)", type: "celebration" },
-                    10: { label: "Birth of Imam Muhammad Taqi (as)", type: "celebration" },
-                    13: { label: "Birth of Imam Ali (as)", type: "celebration" },
-                    15: { label: "Martyrdom of Lady Zainab (sa)", type: "commemoration" },
-                    25: { label: "Martyrdom of Imam Musa Kazim (as)", type: "commemoration" },
-                    26: { label: "Martyrdom of Hazrat Abu Talib (as)", type: "commemoration" },
-                    27: { label: "Eid e Mab'ath", type: "celebration" },
-                    28: { label: "Journey of Imam Hussain (as) from Medina", type: "commemoration" }
-                },
-                "Sha'ban": {
-                    1: { label: "Birth of Lady Zainab (as)", type: "celebration" },
-                    3: { label: "Birth of Imam Hussain (as)", type: "celebration" },
-                    4: { label: "Birth of Hazrat Abbas (as)", type: "celebration" },
-                    15: { label: "Birth of Imam Mehdi (as) / Shab e Bara'at", type: "celebration" }
-                },
-                "Ramadan": {
-                    10: { label: "Passing away of Hazrat Khadija (sa)", type: "commemoration" },
-                    15: { label: "Birth of Imam Hasan (as)", type: "celebration" },
-                    19: { label: "Shab e Zarbat Imam Ali (as) / Shab e Qadr", type: "commemoration" },
-                    21: { label: "Martyrdom of Imam Ali (as) / Shab e Qadr", type: "commemoration" },
-                    23: { label: "Shab e Qadr", type: "other" }
-                },
-                "Shawwal": {
-                    1: { label: "Eid al-Fitr", type: "celebration" },
-                    8: { label: "Demolition of Jannatul Baqi", type: "commemoration" },
-                    15: { label: "Martyrdom of Imam Ja'far Sadiq (as)", type: "commemoration" }
-                },
-                "Dhu al-Qi'dah": {
-                    1: { label: "Birth of Lady Masooma e Qom (sa)", type: "celebration" },
-                    11: { label: "Birth of Imam Ali Rida (as)", type: "celebration" },
-                    29: { label: "Martyrdom of Imam Muhammad Taqi (as)", type: "commemoration" }
-                },
-                "Dhu al-Hijjah": {
-                    1: { label: "Marriage of Imam Ali (as) and Lady Fatima (sa)", type: "celebration" },
-                    7: { label: "Martyrdom of Imam Muhammad Baqir (as)", type: "commemoration" },
-                    10: { label: "Eid al-Azha", type: "celebration" },
-                    18: { label: "Eid al-Ghadeer", type: "celebration" },
-                    24: { label: "Eid al-Mubahela", type: "celebration" }
-                }
-            };
-
-            // ---- KICEA Center Events ----
-            // "recurring": fires every week on the given weekday, indefinitely, starting
-            // from startDate (JS getUTCDay(): Sun=0, Mon=1, Tue=2, Wed=3, Thu=4, Fri=5, Sat=6).
-            // "exceptions" (optional): specific dates (YYYY-MM-DD) to skip, e.g. weeks
-            // where a special one-off event takes its place.
-            // "special": one-off events on an exact Gregorian date (YYYY-MM-DD).
-            // "type" drives the accent border color on the calendar cell and the legend.
-            const kiceaEvents = {
-                recurring: [
-                    { weekday: 4, label: "Dua e Kumayl", startDate: "2026-09-14", type: "dua", exceptions: ["2026-10-29", "2026-11-12", "2026-11-19", "2026-12-17", "2026-12-24", "2027-01-07", "2027-02-25", "2027-03-11", "2027-03-18", "2027-05-13"] }
-                ],
-                special: [
-                    { date: "2026-09-27", label: "Birth of Imam Hasan Askari (as)", type: "celebration" },
-                    { date: "2026-10-25", label: "Majlis: Martyrdom of Lady Fatima (sa))", type: "commemoration" },
-                    { date: "2026-10-29", label: "Milad: Birth of Imam Zayn al-Abidin (as)", type: "celebration" },
-                    { date: "2026-11-12", label: "Majlis: Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    { date: "2026-11-13", label: "Majlis: Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    { date: "2026-11-14", label: "Majlis: Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    { date: "2026-11-15", label: "Majlis: Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    { date: "2026-11-19", label: "Majlis: Martyrdom of Lady Fatima (sa)", type: "commemoration" },
-                    { date: "2026-11-29", label: "Milad: Birth of Lady Fatima (sa)", type: "celebration" },
-                    { date: "2026-12-13", label: "Milad: Birth of Imam Muhammad Baqir (as)", type: "celebration" },
-                    { date: "2026-12-17", label: "Milad: Birth of Imam Ali Naqi (as)", type: "celebration" },
-                    { date: "2026-12-24", label: "Milad: Birth of Imam Ali (as)", type: "celebration" },
-                    { date: "2026-12-20", label: "Milad: Birth of Imam Muhammad Taqi (as) & Imam Ali (as)", type: "celebration" },
-                    { date: "2027-01-03", label: "Majlis: Martyrdom of Imam Musa Kazim (as) & Lady Zainab (as)", type: "commemoration" },
-                    { date: "2027-01-07", label: "Jashn: Eid e Mab'ath", type: "celebration" },
-                    { date: "2027-01-10", label: "Milad: Birth of Seyyeda Zainab (sa), Hazrat Abbas (as) & Imam Hussain (as)", type: "celebration" },
-                    { date: "2027-01-23", label: "Milad: Birth of Imam Zamana (atfs) & Amaal e Shab e Bara'at", type: "celebration" },
-                    { date: "2027-02-13", label: "Dua: Holy Month of Ramadan", type: "dua" },
-                    { date: "2027-02-20", label: "Milad: Birth of Imam Hasan (as) & Dua", type: "celebration" },
-                    { date: "2027-03-06", label: "Dua: Holy Month of Ramadan", type: "dua" },
-                    { date: "2027-03-18", label: "Majlis: Demolition of Jannatul Baqi", type: "commemoration" },
-                    { date: "2027-03-28", label: "Majlis: Martyrdom of Imam Jafar Sadiq (as)", type: "commemoration" },
-                    { date: "2027-04-18", label: "Milad: Birth of Imam Ali Reza (as)", type: "celebration" },
-                    { date: "2027-05-09", label: "Majlis: Martyrdom of Imam Muhammad Taqi (as)", type: "commemoration" },
-                    { date: "2027-05-13", label: "Majlis: Martyrdom of Imam Muhammad Baqir (as) & Hazrat Muslim (as)", type: "commemoration" },
-                    { date: "2027-05-23", label: "Jashn: Eid-al-Ghadir", type: "celebration" },
-                    { date: "2027-05-30", label: "Jashn: Eid-al-Mubahela", type: "celebration" },
-
-                    // Other KICEA events will be added later
-                ]
-            };
-
-            // ---- KICEA fixed annual events (recur every Hijri year automatically) ----
-            // Unlike "special" (exact Gregorian date, one-off) these are keyed by Hijri
-            // month name + day, so they apply to every occurrence of that month across
-            // 1448 AH, the same way eventsByMonth works for Islamic events.
-            const kiceaHussainCommemoration = { label: "Ashra e Muharram: Martyrdom of Imam Hussain (as) and his companions", type: "commemoration" };
-            const kiceaAnnualByMonth = {
-                "Muharram": {
-                    1: kiceaHussainCommemoration,
-                    2: kiceaHussainCommemoration,
-                    3: kiceaHussainCommemoration,
-                    4: kiceaHussainCommemoration,
-                    5: kiceaHussainCommemoration,
-                    6: kiceaHussainCommemoration,
-                    7: kiceaHussainCommemoration,
-                    8: kiceaHussainCommemoration,
-                    9: kiceaHussainCommemoration,
-                    10: kiceaHussainCommemoration
-                },
-                "Ramadan": {
-                    18: { label: "Majlis: Shab e Zarbat & Aamal: Laylatul Qadr", type: "commemoration" },
-                    20: { label: "Majlis: Martyrdom of Imam Ali (as) & Aamal: Laylatul Qadr", type: "commemoration" },
-                    22: { label: "Aamal: Laylatul Qadr", type: "dua" }
-                },
-                "Shawwal": {
-                    1: {label: "Namaz: Eid-ul-Fitr", type: "celebration" }
-                },
-                "Dhu al-Hijjah": {
-                    10: {label: "Namaz: Eid-al Azha", type: "celebration" }
-                }
-                // Dhu al-Hijjah's contribution to the Imam Hussain commemoration (its
-                // last day, 29th or 30th depending on month length) is handled
-                // dynamically in getKiceaAnnualEvent() below rather than listed here.
-            };
-
-            function getKiceaAnnualEvent(monthName, day, length) {
-                if (kiceaAnnualByMonth[monthName] && kiceaAnnualByMonth[monthName][day]) {
-                    return kiceaAnnualByMonth[monthName][day];
-                }
-                if (monthName === "Dhu al-Hijjah" && day === length) {
-                    return kiceaHussainCommemoration;
-                }
-                return null;
-            }
-
-            const kiceaTypeStyles = {
-                dua: { border: 'border-b-4 border-b-blue-500 dark:border-b-blue-400', badgeBg: 'bg-blue-100 text-blue-700 dark:bg-blue-900/40 dark:text-blue-300', dot: 'bg-blue-500' },
-                celebration: { border: 'border-b-4 border-b-red-600 dark:border-b-red-400', badgeBg: 'bg-red-100 text-red-700 dark:bg-red-900/40 dark:text-red-300', dot: 'bg-red-600' },
-                commemoration: { border: 'border-b-4 border-b-black dark:border-b-white', badgeBg: 'bg-gray-200 text-gray-800 dark:bg-gray-700 dark:text-gray-200', dot: 'bg-black' },
-                program: { border: 'border-b-4 border-b-green-600 dark:border-b-green-400', badgeBg: 'bg-green-100 text-green-700 dark:bg-green-900/40 dark:text-green-300', dot: 'bg-green-600' }
-            };
-
-            function getKiceaSpecial(date) {
-                const ds = dateStr(date);
-                return kiceaEvents.special.find(e => e.date === ds) || null;
-            }
-
-            function dateStr(date) {
-                return date.getUTCFullYear() + '-' + pad(date.getUTCMonth() + 1) + '-' + pad(date.getUTCDate());
-            }
-
-            // Priority for the single badge/border shown on a calendar cell: an exact
-            // one-off date wins, then a fixed annual Hijri commemoration, then the
-            // weekly recurring event. All applicable events still appear in the
-            // "List of KICEA Events" section below regardless of this priority.
-            function getKiceaEvent(date, annualEvent) {
-                const special = getKiceaSpecial(date);
-                if (special) return special;
-                if (annualEvent) return annualEvent;
-                const rec = kiceaEvents.recurring.find(r => date.getUTCDay() === r.weekday && date.getTime() >= parseUTC(r.startDate).getTime() && !(r.exceptions && r.exceptions.includes(dateStr(date))));
-                if (rec) return rec;
-                return null;
-            }
-
-            function parseUTC(s) {
-                const [y, m, d] = s.split('-').map(Number);
-                return new Date(Date.UTC(y, m - 1, d));
-            }
-            function addDays(date, n) {
-                const d = new Date(date);
-                d.setUTCDate(d.getUTCDate() + n);
-                return d;
-            }
-            function fmtDate(date) {
-                return date.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-            }
-            function fmtDateWithYear(date) {
-                return date.toLocaleString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-            }
-            function fmtDateFull(date) {
-                return date.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-            }
-            function getEnglishRange(index) {
-                const start = parseUTC(islamicMonths[index].start);
-                const end = index < islamicMonths.length - 1
-                    ? addDays(parseUTC(islamicMonths[index + 1].start), -1)
-                    : addDays(start, 29);
-                const startDay = start.getUTCDate();
-                const endDay = end.getUTCDate();
-                const startMonth = start.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
-                const endMonth = end.toLocaleString('en-US', { month: 'short', timeZone: 'UTC' });
-                const startYear = start.getUTCFullYear();
-                const endYear = end.getUTCFullYear();
-                // Same-year range ("12 Nov - 11 Dec 2026") only states the year once,
-                // at the end; a range that crosses a Gregorian new year states both
-                // years explicitly ("28 Dec 2026 - 26 Jan 2027") to avoid ambiguity.
-                if (startYear === endYear) {
-                    return startDay + ' ' + startMonth + ' - ' + endDay + ' ' + endMonth + ' ' + endYear;
-                }
-                return startDay + ' ' + startMonth + ' ' + startYear + ' - ' + endDay + ' ' + endMonth + ' ' + endYear;
-            }
-
-            function findCurrentMonthIndex() {
-                const now = new Date();
-                const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-                for (let i = 0; i < islamicMonths.length; i++) {
-                    const start = parseUTC(islamicMonths[i].start).getTime();
-                    const end = i < islamicMonths.length - 1
-                        ? addDays(parseUTC(islamicMonths[i + 1].start), -1).getTime()
-                        : addDays(parseUTC(islamicMonths[i].start), 29).getTime();
-                    if (today >= start && today <= end) return i;
-                }
-                return today < parseUTC(islamicMonths[0].start).getTime() ? 0 : islamicMonths.length - 1;
-            }
+            // Load all data and helpers from KiceaEvents (events.js)
+            const {
+                monthDefs,
+                yearStartDates,
+                islamicMonths,
+                eventsByMonth,
+                kiceaEvents,
+                kiceaAnnualByMonth,
+                kiceaHussainCommemoration,
+                kiceaTypeStyles,
+                parseUTC,
+                addDays,
+                pad,
+                fmtDate,
+                fmtDateWithYear,
+                fmtDateFull,
+                firstWeekdayOnOrAfter,
+                getWeekdayShort,
+                getEnglishRange,
+                getKiceaAnnualEvent,
+                getKiceaSpecial,
+                getKiceaEvent,
+                dateStr,
+                findCurrentMonthIndex
+            } = KiceaEvents;
 
             // ---- Deep-linking: /1448/1 (Muharram) ... /1448/12 (Dhu al-Hijjah) ----
             // Matches either a URL hash (#1449/3) or a path segment (/1449/3), so the
@@ -679,7 +422,7 @@
             };
 
             // ---- Add to Calendar helpers ----
-            function pad(n) { return n < 10 ? '0' + n : '' + n; }
+            // pad() is imported from KiceaEvents
             function icsDate(date) {
                 return date.getUTCFullYear() + pad(date.getUTCMonth() + 1) + pad(date.getUTCDate());
             }
@@ -706,10 +449,7 @@
                     'END:VEVENT'
                 ]);
             }
-            function firstWeekdayOnOrAfter(date, weekday) {
-                const diff = (weekday - date.getUTCDay() + 7) % 7;
-                return addDays(date, diff);
-            }
+            // firstWeekdayOnOrAfter is imported from KiceaEvents
 
             const WEEKDAY_ICS = ['SU', 'MO', 'TU', 'WE', 'TH', 'FR', 'SA'];
             function buildRecurringEventICS(uid, label, weekday, startDate, exceptions) {

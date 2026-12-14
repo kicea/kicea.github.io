@@ -143,7 +143,7 @@
             { date: "2026-12-20", label: "Milad: Birth of Imam Muhammad Taqi (as) & Imam Ali (as)", type: "celebration" },
             { date: "2027-01-03", label: "Majlis: Martyrdom of Imam Musa Kazim (as) & Lady Zainab (as)", type: "commemoration" },
             { date: "2027-01-07", label: "Jashn: Eid e Mab'ath", type: "celebration" },
-            { date: "2027-01-10", label: "Milad: Seyyeda Zainab (sa), Hazrat Abbas (as) & Imam Hussain (as)", type: "celebration" },
+            { date: "2027-01-10", label: "Milad: Seyyeda Zainab (sa), Hz Abbas (as) & Imam Hussain (as)", type: "celebration" },
             { date: "2027-01-23", label: "Milad: Birth of Imam Zamana (atfs) & Amaal e Shab e Bara'at", type: "celebration" },
             { date: "2027-02-13", label: "Dua: Holy Month of Ramadan", type: "dua" },
             { date: "2027-02-20", label: "Milad: Birth of Imam Hasan (as) & Dua", type: "celebration" },

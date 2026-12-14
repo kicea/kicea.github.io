@@ -443,9 +443,6 @@
 
             // Force desktop rendering size for PNG export
             const DESKTOP_WIDTH = 794; // A4 width at 96dpi
-            const originalTransform = posterEl.style.transform;
-            const originalTransformOrigin = posterEl.style.transformOrigin;
-            const originalWidth = posterEl.style.width;
 
             // Hide decorative borders during capture
             const styleEl = document.createElement('style');
@@ -460,38 +457,59 @@
                 renderPoster(currentYear, currentMonth, p);
                 await waitForRender();
 
-                // Force desktop size for capture - remove auto margins to align left
-                posterEl.style.transform = 'none';
-                posterEl.style.transformOrigin = 'top left';
-                posterEl.style.width = DESKTOP_WIDTH + 'px';
-                posterEl.style.margin = '0';
-                posterEl.style.marginLeft = '0';
-                posterEl.style.marginRight = '0';
+                // Clone the poster for capture to avoid layout issues with centered flex containers
+                const posterClone = posterEl.cloneNode(true);
 
-                // Get poster dimensions
-                const posterRect = posterEl.getBoundingClientRect();
+                // Create a temporary container for the clone, positioned off-screen
+                const captureContainer = document.createElement('div');
+                captureContainer.style.cssText = `
+                    position: fixed;
+                    top: -10000px;
+                    left: -10000px;
+                    width: ${DESKTOP_WIDTH}px;
+                    height: auto;
+                    overflow: visible;
+                    pointer-events: none;
+                    z-index: -1;
+                `;
+                captureContainer.appendChild(posterClone);
+                document.body.appendChild(captureContainer);
 
-                // Capture the element directly (not using x,y which are viewport-relative)
-                const canvas = await html2canvas(posterEl, {
+                // Force the clone to desktop size with no transform/margins
+                posterClone.style.transform = 'none';
+                posterClone.style.transformOrigin = 'top left';
+                posterClone.style.width = DESKTOP_WIDTH + 'px';
+                posterClone.style.margin = '0';
+                posterClone.style.maxWidth = 'none';
+                posterClone.style.minWidth = '0';
+
+                // Wait for clone to settle
+                await waitForRender();
+
+                // Get the clone's dimensions
+                const cloneRect = posterClone.getBoundingClientRect();
+
+                // Capture the clone directly with explicit dimensions
+                const canvas = await html2canvas(posterClone, {
                     scale: 2,
                     useCORS: true,
                     logging: false,
                     backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cream').trim() || '#fdf8f0',
                     width: DESKTOP_WIDTH,
-                    height: posterRect.height,
+                    height: cloneRect.height,
                     windowWidth: DESKTOP_WIDTH,
-                    windowHeight: posterRect.height
+                    windowHeight: cloneRect.height,
+                    x: 0,
+                    y: 0
                 });
                 canvases.push(canvas);
+
+                // Clean up clone
+                captureContainer.remove();
             }
 
             // Clean up
             styleEl.remove();
-
-            // Restore original styles
-            posterEl.style.transform = originalTransform;
-            posterEl.style.transformOrigin = originalTransformOrigin;
-            posterEl.style.width = originalWidth;
 
             // Restore original page
             renderPoster(currentYear, currentMonth, originalPage);
@@ -509,6 +527,8 @@
             // Clean up on error
             const styleEl = document.getElementById('png-export-hide-borders');
             if (styleEl) styleEl.remove();
+            // Also clean up any leftover capture containers
+            document.querySelectorAll('[style*="position: fixed"][style*="z-index: -1"]').forEach(el => el.remove());
             console.error('PNG export error:', err);
             showToast('Export failed. Use Print → Save as PDF.');
         }

@@ -389,6 +389,8 @@
 
             // Force desktop rendering size for PNG export
             const DESKTOP_WIDTH = 794; // A4 width at 96dpi
+            const BORDER_SPACING = 8; // Small spacing to capture full border
+            const BOTTOM_SPACING = 2; // Minimal spacing at bottom
 
             // Hide decorative borders during capture
             const styleEl = document.createElement('style');
@@ -407,27 +409,34 @@
                 const posterClone = posterEl.cloneNode(true);
 
                 // Create a temporary container for the clone, positioned off-screen
+                // Container is exactly poster width + border spacing
+                const captureWidth = DESKTOP_WIDTH + BORDER_SPACING * 2;
                 const captureContainer = document.createElement('div');
                 captureContainer.style.cssText = `
                     position: fixed;
                     top: -10000px;
                     left: -10000px;
-                    width: ${DESKTOP_WIDTH}px;
+                    width: ${captureWidth}px;
                     height: auto;
                     overflow: visible;
                     pointer-events: none;
                     z-index: -1;
+                    background: transparent;
                 `;
                 captureContainer.appendChild(posterClone);
                 document.body.appendChild(captureContainer);
 
                 // Force the clone to desktop size with no transform/margins
+                // Position it with small offset to capture full border
                 posterClone.style.transform = 'none';
                 posterClone.style.transformOrigin = 'top left';
                 posterClone.style.width = DESKTOP_WIDTH + 'px';
                 posterClone.style.margin = '0';
                 posterClone.style.maxWidth = 'none';
                 posterClone.style.minWidth = '0';
+                posterClone.style.position = 'relative';
+                posterClone.style.left = `${BORDER_SPACING}px`;
+                posterClone.style.top = `${BORDER_SPACING}px`;
 
                 // Wait for clone to settle
                 await waitForRender();
@@ -435,16 +444,19 @@
                 // Get the clone's dimensions
                 const cloneRect = posterClone.getBoundingClientRect();
 
-                // Capture the clone directly with explicit dimensions
-                const canvas = await html2canvas(posterClone, {
-                    scale: 2,
+                // Capture the container with poster centered with border spacing
+                // Less space at bottom
+                const captureHeight = cloneRect.height + BORDER_SPACING + BOTTOM_SPACING;
+                const EXPORT_SCALE = 3; // Higher scale = sharper PNG (2 = 1588px, 3 = 2382px, 4 = 3176px wide)
+                const canvas = await html2canvas(captureContainer, {
+                    scale: EXPORT_SCALE,
                     useCORS: true,
                     logging: false,
                     backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--cream').trim() || '#fdf8f0',
-                    width: DESKTOP_WIDTH,
-                    height: cloneRect.height,
-                    windowWidth: DESKTOP_WIDTH,
-                    windowHeight: cloneRect.height,
+                    width: captureWidth,
+                    height: captureHeight,
+                    windowWidth: captureWidth,
+                    windowHeight: captureHeight,
                     x: 0,
                     y: 0
                 });

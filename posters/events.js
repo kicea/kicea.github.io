@@ -200,8 +200,8 @@
         return date.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
     }
     function fmtDateMonthFirst(date) {
-        // Returns "Jun 17" format (month first, then day) - en-US locale already does this
-        return date.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
+        // Returns "Jun 17" format (month first, then day)
+        return date.toLocaleString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }).replace(/(\w+)\s+(\d+)/, '$1 $2');
     }
     function fmtDateFull(date) {
         return date.toLocaleString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
@@ -447,20 +447,6 @@
         return monthDefs[monthNum - 1]?.label || '';
     }
 
-    // Find current month index based on today's date
-    function findCurrentMonthIndex() {
-        const now = new Date();
-        const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
-        for (let i = 0; i < islamicMonths.length; i++) {
-            const start = parseUTC(islamicMonths[i].start).getTime();
-            const end = i < islamicMonths.length - 1
-                ? addDays(parseUTC(islamicMonths[i + 1].start), -1).getTime()
-                : addDays(parseUTC(islamicMonths[i].start), 29).getTime();
-            if (today >= start && today <= end) return i;
-        }
-        return today < parseUTC(islamicMonths[0].start).getTime() ? 0 : islamicMonths.length - 1;
-    }
-
     // Expose globally
     window.KiceaPosterData = {
         getMonthData,
@@ -468,7 +454,6 @@
         getAvailableYears,
         getMonthName,
         getMonthLabel,
-        findCurrentMonthIndex,
         monthDefs,
         yearStartDates,
         islamicMonths,

@@ -74,57 +74,6 @@
         return date.toLocaleString('en-US', { weekday: 'short', timeZone: 'UTC' });
     }
 
-    // ---- Dark Mode Functions ----
-    function initDarkMode() {
-        // Check localStorage for saved preference
-        const saved = localStorage.getItem('kicea-dark-mode');
-        if (saved === 'true') {
-            document.body.classList.add('dark-mode');
-        }
-
-        // Create toggle button if not exists
-        if (!document.querySelector('.dark-mode-toggle')) {
-            const toggle = document.createElement('button');
-            toggle.className = 'dark-mode-toggle';
-            toggle.setAttribute('aria-label', 'Toggle dark mode');
-            toggle.innerHTML = `
-                <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
-                    <circle cx="12" cy="12" r="5"></circle>
-                    <line x1="12" y1="1" x2="12" y2="3"></line>
-                    <line x1="12" y1="21" x2="12" y2="23"></line>
-                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-                    <line x1="1" y1="12" x2="3" y2="12"></line>
-                    <line x1="21" y1="12" x2="23" y2="12"></line>
-                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-                </svg>
-                <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-                </svg>
-                <span class="toggle-text">Dark Mode</span>
-            `;
-            toggle.addEventListener('click', toggleDarkMode);
-            document.body.appendChild(toggle);
-        }
-        updateToggleButton();
-    }
-
-    function toggleDarkMode() {
-        const isDark = document.body.classList.toggle('dark-mode');
-        localStorage.setItem('kicea-dark-mode', isDark);
-        updateToggleButton();
-    }
-
-    function updateToggleButton() {
-        const toggle = document.querySelector('.dark-mode-toggle');
-        if (!toggle) return;
-        const isDark = document.body.classList.contains('dark-mode');
-        toggle.querySelector('.icon-sun').style.display = isDark ? 'block' : 'none';
-        toggle.querySelector('.icon-moon').style.display = isDark ? 'none' : 'block';
-        toggle.querySelector('.toggle-text').textContent = isDark ? 'Light Mode' : 'Dark Mode';
-    }
-
     // Force desktop viewport for consistent rendering on mobile
     function forceDesktopViewport() {
         // Set viewport to fixed desktop width
@@ -335,9 +284,6 @@
 
     // ---- Initialization ----
     function init() {
-        // Initialize dark mode toggle
-        initDarkMode();
-
         // Force desktop viewport for consistent rendering on mobile
         forceDesktopViewport();
 

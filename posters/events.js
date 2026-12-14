@@ -447,6 +447,20 @@
         return monthDefs[monthNum - 1]?.label || '';
     }
 
+    // Find current month index based on today's date
+    function findCurrentMonthIndex() {
+        const now = new Date();
+        const today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+        for (let i = 0; i < islamicMonths.length; i++) {
+            const start = parseUTC(islamicMonths[i].start).getTime();
+            const end = i < islamicMonths.length - 1
+                ? addDays(parseUTC(islamicMonths[i + 1].start), -1).getTime()
+                : addDays(parseUTC(islamicMonths[i].start), 29).getTime();
+            if (today >= start && today <= end) return i;
+        }
+        return today < parseUTC(islamicMonths[0].start).getTime() ? 0 : islamicMonths.length - 1;
+    }
+
     // Expose globally
     window.KiceaPosterData = {
         getMonthData,
@@ -454,6 +468,7 @@
         getAvailableYears,
         getMonthName,
         getMonthLabel,
+        findCurrentMonthIndex,
         monthDefs,
         yearStartDates,
         islamicMonths,

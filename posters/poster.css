@@ -53,57 +53,6 @@
     --logo-height: 140px;
 }
 
-/* Dark mode - activated via .dark-mode class on body */
-body.dark-mode {
-    --cream: #1a1f1c;
-    --cream-dark: #232b26;
-    --dark-green: #e8f5ed;
-    --dark-green-light: #c8e8d8;
-    --gold: #e8d49a;
-    --gold-light: #f0e4b8;
-    --gold-dark: #c9a84c;
-    --text-primary: #e8f5ed;
-    --text-secondary: #c8e8d8;
-    --text-muted: #8ab8a0;
-    --border-color: #3d5a4a;
-    --card-bg: #232b26;
-    --card-border: #3d5a4a;
-    --shadow: rgba(0, 0, 0, 0.3);
-    --shadow-strong: rgba(0, 0, 0, 0.4);
-}
-
-/* Dark mode toggle button */
-.dark-mode-toggle {
-    position: fixed;
-    top: var(--space-md);
-    right: var(--space-md);
-    z-index: 1000;
-    background: var(--card-bg);
-    border: 1.5px solid var(--card-border);
-    border-radius: var(--radius-md);
-    padding: var(--space-sm) var(--space-md);
-    cursor: pointer;
-    font-family: var(--font-body);
-    font-size: 13px;
-    color: var(--text-primary);
-    display: flex;
-    align-items: center;
-    gap: var(--space-xs);
-    box-shadow: 0 4px 12px var(--shadow);
-    transition: all 0.2s;
-}
-
-.dark-mode-toggle:hover {
-    border-color: var(--gold);
-    background: var(--cream-dark);
-}
-
-.dark-mode-toggle svg {
-    width: 18px;
-    height: 18px;
-    stroke: currentColor;
-}
-
 /* Base reset */
 *, *::before, *::after {
     box-sizing: border-box;
@@ -169,173 +118,150 @@ body {
     border: 2px solid var(--gold);
     border-radius: calc(var(--radius-xl) + 5px);
     pointer-events: none;
-    opacity: 0.6;
 }
 
 .poster::after {
     content: '';
     position: absolute;
-    inset: -9px;
-    border: 1.5px solid var(--border-color);
-    border-radius: calc(var(--radius-xl) + 9px);
+    inset: -10px;
+    border: 1px solid var(--gold);
+    border-radius: calc(var(--radius-xl) + 10px);
     pointer-events: none;
-    opacity: 0.4;
+    opacity: 0.3;
 }
 
-/* Poster content wrapper */
+/* Poster content */
 .poster-content {
-    padding: var(--space-xl) var(--space-lg);
-    position: relative;
-    z-index: 1;
+    padding: var(--space-xl);
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
 }
 
-/* =================================================================
-   HEADER SECTION
-   ================================================================= */
-
+/* Poster header */
 .poster-header {
     text-align: center;
-    margin-bottom: var(--space-lg);
-    padding-bottom: var(--space-md);
-    border-bottom: 3px solid var(--gold);
-    position: relative;
+    margin-bottom: var(--space-xl);
+    padding-bottom: var(--space-lg);
+    border-bottom: 2px solid var(--border-color);
 }
 
-.poster-header::before {
-    content: '';
-    position: absolute;
-    bottom: -3px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 120px;
-    height: 4px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    border-radius: 2px;
-}
-
-/* Logo placeholder - user will replace with actual logo CSS */
 .poster-logo {
     width: var(--logo-width);
     height: var(--logo-height);
-    margin: 0 auto var(--space-sm);
-    background: var(--cream-dark);
-    border: 2px solid var(--gold);
+    margin: 0 auto var(--space-md);
+    background: var(--dark-green);
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    box-shadow:
-        0 4px 12px var(--shadow),
-        inset 0 1px 0 var(--gold-light);
-    position: relative;
-    overflow: hidden;
+    box-shadow: 0 4px 12px var(--shadow);
 }
 
-.poster-logo::before {
-    content: '';
-    position: absolute;
-    inset: 4px;
-    border: 1px dashed var(--gold);
-    border-radius: 50%;
-    opacity: 0.5;
+.poster-logo svg {
+    width: 100%;
+    height: 100%;
 }
 
 .poster-logo-placeholder {
-    color: var(--gold);
+    color: var(--cream);
     font-size: 14px;
-    font-weight: 500;
+    font-weight: 700;
+    line-height: 1.2;
     text-align: center;
-    padding: var(--space-sm);
     font-family: var(--font-body);
 }
 
-/* Hide KICEA EVENTS and PROGRAMME lines - single line header with month/year only */
-.poster-title,
-.poster-subtitle {
-    display: none;
+.poster-title {
+    font-family: var(--font-heading);
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin: 0 0 var(--space-xs);
+    letter-spacing: 2px;
+    text-transform: uppercase;
 }
 
-/* Hijri month and year - single prominent line */
+.poster-subtitle {
+    font-family: var(--font-heading);
+    font-size: 18px;
+    font-weight: 500;
+    color: var(--gold);
+    margin: 0 0 var(--space-md);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+}
+
 .poster-hijri-date {
-    margin-top: var(--space-xs);
     display: flex;
-    align-items: baseline;
-    justify-content: center;
-    gap: var(--space-sm);
-    flex-wrap: wrap;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xs);
 }
 
 .poster-hijri-month {
     font-family: var(--font-heading);
-    font-size: clamp(32px, 5vw, 48px);
+    font-size: 28px;
     font-weight: 700;
     color: var(--dark-green);
-    letter-spacing: 0.5px;
 }
 
 .poster-hijri-year {
     font-family: var(--font-body);
-    font-size: clamp(20px, 3vw, 28px);
+    font-size: 16px;
     font-weight: 600;
-    color: var(--gold-dark);
-    text-transform: uppercase;
-    letter-spacing: 2px;
+    color: var(--text-secondary);
+    background: var(--gold-light);
+    padding: 2px 12px;
+    border-radius: var(--radius-sm);
 }
 
-/* Gregorian date range - inline with month name */
 .poster-gregorian-range {
-    margin-top: 0;
-    margin-left: var(--space-md);
     font-family: var(--font-body);
-    font-size: clamp(13px, 2vw, 16px);
+    font-size: 14px;
     color: var(--text-muted);
-    font-weight: 400;
-    white-space: nowrap;
+    margin: var(--space-sm) 0 0;
 }
 
-/* Hijri date now inline */
-.poster-hijri-date {
-    flex-direction: row;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--space-sm);
-}
-
-/* =================================================================
-   EVENTS SECTION
-   ================================================================= */
-
+/* Poster events section */
 .poster-events {
+    flex: 1;
     display: flex;
     flex-direction: column;
-    gap: 4px;
+    gap: var(--space-md);
 }
 
 .poster-events-header {
-    display: none;
+    text-align: center;
+    margin-bottom: var(--space-md);
 }
 
 .poster-events-title {
-    display: none;
+    font-family: var(--font-heading);
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--dark-green);
+    margin: 0;
+    letter-spacing: 1px;
+    text-transform: uppercase;
 }
 
-/* Event cards container - compact */
+/* Event list */
 .poster-event-list {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: var(--space-sm);
 }
 
-/* Event card - single line */
 .poster-event-card {
     background: var(--card-bg);
-    border: 3px solid var(--card-border);
-    border-radius: var(--radius-sm);
-    padding: 6px var(--space-md);
+    border: 2px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-md) var(--space-lg);
     display: flex;
     align-items: center;
     gap: var(--space-md);
-    transition: all 0.15s ease;
+    transition: all 0.2s;
     position: relative;
     overflow: hidden;
 }
@@ -346,234 +272,159 @@ body {
     left: 0;
     top: 0;
     bottom: 0;
-    width: 6px;
-    background: var(--card-accent, var(--gold));
-    opacity: 0.95;
+    width: 5px;
+    background: var(--gold);
 }
 
-.poster-event-card:hover {
+.poster-event-card.celebration::before {
+    background: var(--gold);
+}
+
+.poster-event-card.commemoration::before {
+    background: var(--dark-green);
+}
+
+.poster-event-card.dua::before {
+    background: var(--dark-green-light);
+}
+
+.poster-event-card.program::before {
+    background: var(--text-muted);
+}
+
+.poster-event-card.kicea-annual::before {
+    background: var(--dark-green);
+}
+
+.poster-event-card.kicea-special::before {
+    background: var(--gold);
+}
+
+.poster-event-card.kicea-recurring::before {
+    background: var(--dark-green-light);
+}
+
+.poster-event-card.isGrouped {
     background: var(--cream-dark);
-    border-color: var(--gold);
-    transform: none;
-    box-shadow: none;
-}
-
-/* Event card layout - single line */
-.poster-event-card-header {
-    display: none;
 }
 
 .poster-event-date {
     display: flex;
+    flex-direction: column;
     align-items: center;
-    gap: var(--space-sm);
-    flex-shrink: 0;
     min-width: 70px;
+    flex-shrink: 0;
 }
 
 .poster-event-day {
     font-family: var(--font-heading);
-    font-size: clamp(18px, 3vw, 24px);
+    font-size: 28px;
     font-weight: 700;
     color: var(--dark-green);
     line-height: 1;
-    font-variant-numeric: tabular-nums;
-    text-align: right;
-    min-width: 2ch;
 }
 
 .poster-event-month {
     font-family: var(--font-body);
-    font-size: clamp(12px, 1.8vw, 15px);
+    font-size: 12px;
     font-weight: 600;
-    color: var(--dark-green);
+    color: var(--text-secondary);
     text-transform: uppercase;
-    letter-spacing: 0.3px;
-    white-space: nowrap;
+    letter-spacing: 1px;
 }
 
 .poster-event-weekday {
     font-family: var(--font-body);
-    font-size: clamp(11px, 1.6vw, 13px);
-    font-weight: 500;
+    font-size: 11px;
     color: var(--text-muted);
-    white-space: nowrap;
+    margin-top: 2px;
 }
 
-/* Hide type badges */
-.poster-event-type-badge {
-    display: none;
-}
-
-/* Type badge colors (kept for reference but hidden) */
-.poster-event-type-badge.celebration {
-    background: linear-gradient(135deg, #ffeaea, #ffd6d6);
-    color: #b30000;
-    border: 1px solid #ffb3b3;
-}
-
-.poster-event-type-badge.commemoration {
-    background: linear-gradient(135deg, #f0f0f0, #e0e0e0);
-    color: #333;
-    border: 1px solid #ccc;
-}
-
-.poster-event-type-badge.dua {
-    background: linear-gradient(135deg, #e8f4fd, #d0e8fb);
-    color: #0056a0;
-    border: 1px solid #a8d0f0;
-}
-
-.poster-event-type-badge.program {
-    background: linear-gradient(135deg, #e8f8ee, #d0f0da);
-    color: #1b6b3e;
-    border: 1px solid #a8e0b8;
-}
-
-.poster-event-type-badge.other {
-    background: linear-gradient(135deg, #f0f8fd, #d8ebf8);
-    color: #2a6b9e;
-    border: 1px solid #b0d8f0;
-}
-
-/* Card accent colors by type */
-.poster-event-card.celebration { --card-accent: #d45a5a; }
-.poster-event-card.commemoration { --card-accent: #555; }
-.poster-event-card.dua { --card-accent: #3a8bd0; }
-.poster-event-card.program { --card-accent: #2d8a4a; }
-.poster-event-card.other { --card-accent: #4a8fd0; }
-.poster-event-card.kicea-annual { --card-accent: var(--gold); }
-.poster-event-card.kicea-special { --card-accent: var(--gold); }
-.poster-event-card.kicea-recurring { --card-accent: var(--gold-dark); }
-
-/* Event label - inline with date */
 .poster-event-label {
     font-family: var(--font-body);
-    font-size: clamp(14px, 2.2vw, 17px);
+    font-size: 15px;
     font-weight: 500;
     color: var(--text-primary);
-    line-height: 1.3;
+    line-height: 1.4;
     flex: 1;
-    min-width: 0;
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    text-align: left;
+    text-align: right;
+    direction: rtl;
 }
 
-/* Event source indicator - inline */
-.poster-event-source {
+/* Event type badges */
+.poster-event-badge {
+    display: inline-block;
     font-family: var(--font-body);
-    font-size: clamp(10px, 1.5vw, 12px);
-    color: var(--text-muted);
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 8px;
+    border-radius: var(--radius-sm);
     margin-left: var(--space-sm);
 }
 
-.poster-event-source::before {
-    content: '';
-    width: 5px;
-    height: 5px;
-    border-radius: 50%;
-    background: var(--gold);
-    opacity: 0.6;
-}
-
-/* Empty state */
-.poster-empty {
-    text-align: center;
-    padding: var(--space-2xl) var(--space-lg);
-    color: var(--text-muted);
-}
-
-.poster-empty-icon {
-    font-size: clamp(32px, 6vw, 48px);
-    margin-bottom: var(--space-md);
-    opacity: 0.5;
-}
-
-.poster-empty-text {
-    font-family: var(--font-body);
-    font-size: clamp(14px, 2.5vw, 18px);
-    font-weight: 400;
-    margin: 0;
-}
-
-/* =================================================================
-   FOOTER
-   ================================================================= */
-
-.poster-footer {
-    margin-top: var(--space-xl);
-    padding-top: var(--space-lg);
-    border-top: 2px solid var(--gold);
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-sm);
-}
-
-.poster-footer-divider {
-    width: 80px;
-    height: 3px;
-    background: linear-gradient(90deg, transparent, var(--gold), transparent);
-    border-radius: 2px;
-}
-
-.poster-footer-text {
-    font-family: var(--font-body);
-    font-size: clamp(11px, 2vw, 13px);
-    color: var(--text-muted);
-    margin: 0;
-}
-
-.poster-footer-link {
-    font-family: var(--font-body);
-    font-size: clamp(11px, 2vw, 13px);
+.poster-event-card.celebration .poster-event-badge {
+    background: var(--gold-light);
     color: var(--gold-dark);
-    text-decoration: none;
-    font-weight: 500;
-    transition: color 0.2s;
 }
 
-.poster-footer-link:hover {
-    color: var(--dark-green);
-    text-decoration: underline;
+.poster-event-card.commemoration .poster-event-badge {
+    background: var(--dark-green);
+    color: var(--cream);
 }
 
-/* =================================================================
-   PAGINATION (for multi-page posters)
-   ================================================================= */
+.poster-event-card.dua .poster-event-badge {
+    background: var(--dark-green-light);
+    color: var(--cream);
+}
 
+.poster-event-card.program .poster-event-badge {
+    background: var(--text-muted);
+    color: var(--cream);
+}
+
+.poster-event-card.kicea-annual .poster-event-badge {
+    background: var(--dark-green);
+    color: var(--cream);
+}
+
+.poster-event-card.kicea-special .poster-event-badge {
+    background: var(--gold-light);
+    color: var(--gold-dark);
+}
+
+.poster-event-card.kicea-recurring .poster-event-badge {
+    background: var(--dark-green-light);
+    color: var(--cream);
+}
+
+/* Pagination */
 .poster-pagination {
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: var(--space-sm);
-    margin-top: var(--space-md);
-    flex-wrap: wrap;
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border-color);
 }
 
 .poster-page-btn {
     background: var(--card-bg);
-    border: 1.5px solid var(--card-border);
-    color: var(--text-secondary);
+    border: 2px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-lg);
     font-family: var(--font-body);
-    font-size: clamp(12px, 2vw, 14px);
-    font-weight: 500;
-    padding: var(--space-xs) var(--space-md);
-    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--text-primary);
     cursor: pointer;
     transition: all 0.2s;
 }
 
 .poster-page-btn:hover:not(:disabled) {
     border-color: var(--gold);
-    color: var(--dark-green);
     background: var(--cream-dark);
 }
 
@@ -582,61 +433,100 @@ body {
     cursor: not-allowed;
 }
 
-.poster-page-btn.active {
-    background: var(--dark-green);
-    border-color: var(--dark-green);
-    color: var(--cream);
-}
-
 .poster-page-info {
     font-family: var(--font-body);
-    font-size: clamp(12px, 2vw, 14px);
-    color: var(--text-muted);
-    padding: 0 var(--space-sm);
+    font-size: 14px;
+    color: var(--text-secondary);
+    font-weight: 500;
 }
 
-/* =================================================================
-   MANAGER PAGE STYLES
-   ================================================================= */
+/* Poster footer */
+.poster-footer {
+    margin-top: auto;
+    padding-top: var(--space-lg);
+    border-top: 2px solid var(--border-color);
+    text-align: center;
+}
 
+.poster-footer-divider {
+    width: 60px;
+    height: 2px;
+    background: var(--gold);
+    margin: 0 auto var(--space-md);
+    border-radius: 1px;
+}
+
+.poster-footer-text {
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-muted);
+    margin: 0 0 var(--space-xs);
+}
+
+.poster-footer-link {
+    font-family: var(--font-body);
+    font-size: 12px;
+    color: var(--gold);
+    text-decoration: none;
+    transition: color 0.2s;
+}
+
+.poster-footer-link:hover {
+    color: var(--dark-green);
+}
+
+/* Empty state */
+.poster-empty {
+    text-align: center;
+    padding: var(--space-2xl);
+    color: var(--text-muted);
+}
+
+.poster-empty-icon {
+    font-size: 48px;
+    margin-bottom: var(--space-md);
+}
+
+.poster-empty-text {
+    font-family: var(--font-body);
+    font-size: 15px;
+    margin: 0;
+}
+
+/* Manager page specific */
 .manager-container {
-    width: 100%;
     max-width: 1000px;
-    padding: var(--space-xl) var(--space-lg);
+    width: 100%;
+    padding: var(--space-xl) var(--space-md);
 }
 
 .manager-header {
     text-align: center;
-    margin-bottom: var(--space-2xl);
+    margin-bottom: var(--space-xl);
 }
 
 .manager-title {
     font-family: var(--font-heading);
-    font-size: clamp(28px, 4vw, 42px);
+    font-size: 32px;
     font-weight: 700;
     color: var(--dark-green);
     margin: 0 0 var(--space-xs);
+    letter-spacing: 1px;
 }
 
 .manager-subtitle {
     font-family: var(--font-body);
-    font-size: clamp(14px, 2vw, 16px);
+    font-size: 16px;
     color: var(--text-muted);
     margin: 0;
 }
 
-/* Controls */
 .manager-controls {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-md);
     justify-content: center;
-    align-items: center;
-    margin-bottom: var(--space-xl);
-    padding: var(--space-lg);
-    background: var(--card-bg);
-    border: 1.5px solid var(--card-border);
-    border-radius: var(--radius-lg);
+    gap: var(--space-md);
+    flex-wrap: wrap;
+    margin-bottom: var(--space-lg);
 }
 
 .manager-control-group {
@@ -647,232 +537,151 @@ body {
 
 .manager-control-label {
     font-family: var(--font-body);
-    font-size: clamp(12px, 1.8vw, 14px);
-    font-weight: 500;
+    font-size: 13px;
+    font-weight: 600;
     color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
 }
 
-.manager-select,
-.manager-input {
-    font-family: var(--font-body);
-    font-size: clamp(14px, 2vw, 16px);
-    padding: var(--space-sm) var(--space-md);
-    border: 1.5px solid var(--card-border);
+.manager-select {
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
     border-radius: var(--radius-md);
-    background: var(--cream);
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-body);
+    font-size: 15px;
     color: var(--text-primary);
-    min-width: 180px;
     cursor: pointer;
     transition: all 0.2s;
+    min-width: 200px;
 }
 
-.manager-select:focus,
-.manager-input:focus {
+.manager-select:hover {
+    border-color: var(--gold);
+}
+
+.manager-select:focus {
     outline: none;
     border-color: var(--gold);
     box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.2);
 }
 
 .manager-btn {
-    font-family: var(--font-body);
-    font-size: clamp(13px, 2vw, 15px);
-    font-weight: 600;
-    padding: var(--space-sm) var(--space-xl);
-    border-radius: var(--radius-md);
-    cursor: pointer;
-    transition: all 0.2s;
-    border: none;
     display: inline-flex;
     align-items: center;
     gap: var(--space-sm);
+    padding: var(--space-sm) var(--space-lg);
+    border: 2px solid transparent;
+    border-radius: var(--radius-md);
+    font-family: var(--font-body);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
 }
 
 .manager-btn.primary {
     background: var(--dark-green);
+    border-color: var(--dark-green);
     color: var(--cream);
 }
 
 .manager-btn.primary:hover {
     background: var(--dark-green-light);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px var(--shadow);
+    border-color: var(--dark-green-light);
 }
 
 .manager-btn.secondary {
-    background: var(--cream-dark);
-    color: var(--dark-green);
-    border: 1.5px solid var(--border-color);
+    background: var(--card-bg);
+    border-color: var(--card-border);
+    color: var(--text-primary);
 }
 
 .manager-btn.secondary:hover {
-    background: var(--cream);
     border-color: var(--gold);
+    background: var(--cream-dark);
 }
 
 .manager-btn.accent {
     background: var(--gold);
+    border-color: var(--gold);
     color: var(--dark-green);
 }
 
 .manager-btn.accent:hover {
     background: var(--gold-light);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px var(--shadow);
+    border-color: var(--gold-light);
 }
 
-/* Preview area */
+.manager-btn svg {
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+}
+
 .manager-preview {
-    border: 2px dashed var(--border-color);
-    border-radius: var(--radius-lg);
-    min-height: 400px;
     display: flex;
-    align-items: center;
     justify-content: center;
-    background: var(--cream-dark);
-    position: relative;
-    overflow: hidden;
+    margin-bottom: var(--space-xl);
 }
 
-.manager-preview .poster {
-    box-shadow: 0 20px 60px var(--shadow-strong);
-    transform: scale(0.85);
-    transform-origin: top center;
-    width: 100%;
-    max-width: 794px;
+.manager-input {
+    flex: 1;
+    background: var(--card-bg);
+    border: 2px solid var(--card-border);
+    border-radius: var(--radius-md);
+    padding: var(--space-sm) var(--space-md);
+    font-family: var(--font-body);
+    font-size: 13px;
+    color: var(--text-primary);
 }
 
-@media (max-width: 768px) {
-    .manager-preview .poster {
-        transform: scale(0.65);
-    }
+/* Toast notification */
+.poster-toast {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--dark-green);
+    color: var(--cream);
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 14px;
+    box-shadow: 0 8px 24px var(--shadow-strong);
+    z-index: 10000;
+    animation: slideUp 0.3s ease;
 }
 
-/* =================================================================
-   PRINT STYLES
-   ================================================================= */
+@keyframes slideUp {
+    from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
 
+/* Print styles */
 @media print {
+    .poster-pagination,
+    .manager-controls,
+    .dark-mode-toggle,
+    .poster-toast {
+        display: none !important;
+    }
+
     body {
-        background: white !important;
-        padding: 0 !important;
+        background: white;
+        padding: 0;
     }
 
     .poster {
-        max-width: none !important;
-        width: 100% !important;
-        border: 2px solid var(--border-color) !important;
-        box-shadow: none !important;
-        border-radius: 0 !important;
-        page-break-inside: avoid;
+        box-shadow: none;
+        border: 1px solid #ccc;
+        max-width: none;
+        width: 100%;
     }
 
     .poster::before,
     .poster::after {
-        display: none !important;
-    }
-
-    .poster-content {
-        padding: 30mm 20mm !important;
-    }
-
-    .manager-container,
-    .manager-controls,
-    .poster-page-btn,
-    .poster-pagination {
-        display: none !important;
-    }
-
-    .poster-event-card {
-        break-inside: avoid;
-        page-break-inside: avoid;
-        box-shadow: none !important;
-        border: 1.5px solid var(--card-border) !important;
-    }
-
-    .poster-event-card:hover {
-        transform: none !important;
-        box-shadow: none !important;
-    }
-
-    @page {
-        margin: 0;
-        size: A4 portrait;
+        display: none;
     }
 }
-
-/* =================================================================
-   RESPONSIVE ADJUSTMENTS
-   ================================================================= */
-
-@media (max-width: 480px) {
-    :root {
-        --space-xl: 24px;
-        --space-lg: 16px;
-        --space-md: 12px;
-        --logo-width: 100px;
-        --logo-height: 100px;
-    }
-
-    .poster-event-card-header {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: var(--space-xs);
-    }
-
-    .poster-event-date {
-        width: 100%;
-        justify-content: space-between;
-    }
-
-    .poster-event-type-badge {
-        align-self: flex-start;
-    }
-}
-
-/* High contrast mode support */
-@media (prefers-contrast: high) {
-    :root {
-        --border-color: #000;
-        --card-border: #000;
-        --text-muted: #333;
-    }
-}
-
-/* Reduced motion */
-@media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
-    }
-}
-
-/* =================================================================
-   LOGO INTEGRATION
-   =================================================================
-   The official KICEA logo is defined in ../dua_kumayl/logo.css as
-   CSS custom properties with embedded base64 PNG data URLs:
-   - --logo-light-theme: dark teal logo (for light backgrounds)
-   - --logo-dark-theme: light pink logo (for dark backgrounds)
-
-   The poster uses a light cream background, so we use the light-theme logo.
-   (The @import is at the top of this file, before any other rules.)
-*/
-
-/* Apply the official logo to the poster logo element */
-.poster-logo {
-    background: var(--logo-light-theme) center/contain no-repeat !important;
-    border: none !important;
-    box-shadow: none !important;
-}
-
-.poster-logo::before {
-    display: none !important;
-}
-
-.poster-logo-placeholder {
-    display: none !important;
-}
-
-/* Poster always uses light-theme logo (cream background = light theme) */
-/* The logo variables in logo.css provide both --logo-light-theme and --logo-dark-theme */
-/* We explicitly use the light theme version since the poster has a cream (light) background */
